@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lovert Studio · Diseño, desarrollo y mantenimiento web</title>
+  <meta name="description" content="Lovert Studio diseña, desarrolla y mantiene páginas web para empresas y negocios. Cuatro modalidades desde 199 € más cuota mensual, y presupuestos a medida." />
+  <!-- Versión de prueba: quitar noindex al publicar en el dominio definitivo -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0a0d13" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Lovert Studio · Diseño web a medida" />
+  <meta property="og:description" content="Diseñamos, desarrollamos y mantenemos páginas web para empresas y negocios." />
+  <!-- Vista previa al enviar el enlace. Cambiar la dirección con el dominio definitivo -->
+  <meta property="og:image" content="https://romeramarco-ctrl.github.io/lovert-studio/assets/img/compartir.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/newsreader-var-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="assets/img/escena/pared.webp" media="(orientation: landscape)" />
+  <link rel="preload" as="image" href="assets/img/escena/portatil.webp" media="(orientation: landscape)" />
+  <link rel="preload" as="image" href="assets/img/escena/pared-m.webp" media="(orientation: portrait)" />
+  <link rel="preload" as="image" href="assets/img/escena/portatil-m.webp" media="(orientation: portrait)" />
+  <link rel="stylesheet" href="styles.css?v=20261229a" />
+  <script>document.documentElement.classList.add("js");if(matchMedia("(hover: none), (pointer: coarse)").matches)document.documentElement.classList.add("touch");</script>
+  <script defer src="lib/manifest.js?v=20261229a"></script>
+  <script defer src="lib/gsap.min.js?v=3.15.1"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=3.15.1"></script>
+  <script defer src="main.js?v=20261229a"></script>
+</head>
+<body>
+  <!-- Iconos reutilizables -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.75 4.5h5.75v5.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v11M3.5 9l4.5 4.5L12.5 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 16 16"><path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 16 16"><path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM10.8 10.8L14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-design" viewBox="0 0 40 40"><rect x="5" y="7" width="30" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 13h30M10 19h11M10 24h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="25" y="18" width="6" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 40 40"><path d="M14 12l-8 8 8 8M26 12l8 8-8 8M23 9l-6 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-care" viewBox="0 0 40 40"><path d="M31 15a12 12 0 1 0 1.5 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M32 8v7h-7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 20.5l3.5 3.5 7-7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-header>
+    <span class="scroll-progress" data-scroll-progress aria-hidden="true"></span>
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Lovert Studio, volver al inicio">
+        <span class="brand-mono" aria-hidden="true"><span>L</span><span>S</span></span>
+        <span class="brand-name">Lovert Studio</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#tarifas">Tarifas</a></li>
+          <li><a href="#estudio">Estudio</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-outline header-cta" href="#contacto" data-magnetic>Hablemos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-movil" data-menu-toggle>
+        <span class="menu-toggle-label">Menú</span>
+        <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="menu-movil" data-mobile-menu hidden>
+    <nav aria-label="Menú móvil">
+      <ol>
+        <li><a href="#servicios"><span>01</span>Servicios</a></li>
+        <li><a href="#proceso"><span>02</span>Proceso</a></li>
+        <li><a href="#proyectos"><span>03</span>Proyectos</a></li>
+        <li><a href="#tarifas"><span>04</span>Tarifas</a></li>
+        <li><a href="#presupuesto"><span>05</span>A medida</a></li>
+        <li><a href="#estudio"><span>06</span>Estudio</a></li>
+        <li><a href="#preguntas"><span>07</span>Preguntas</a></li>
+        <li><a href="#contacto"><span>08</span>Contacto</a></li>
+      </ol>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a class="btn btn-light" href="#contacto">Pedir presupuesto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="mobile-menu-mail" href="mailto:romeramarco@gmail.com" data-email-link>romeramarco@gmail.com</a>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <!-- ===================== PORTADA: ENTRAR EN EL ORDENADOR ===================== -->
+    <div class="portal" id="inicio" data-portal>
+      <section class="portal-stage" aria-labelledby="hero-title" data-portal-stage>
+        <!-- Cada objeto es una capa a su propia distancia (data-z). main.js mueve la cámara -->
+        <div class="escena" data-escena aria-hidden="true">
+          <picture class="capa capa-pared" data-z="1.9"><source media="(orientation: portrait)" srcset="assets/img/escena/pared-m.webp" width="1080" height="1280" /><img src="assets/img/escena/pared.webp" alt="" width="2048" height="887" decoding="async" /></picture>
+          <div class="capa capa-rayo" data-z="1.88"><img src="assets/img/escena/ventana.webp" alt="" width="900" height="620" decoding="async" /></div>
+          <div class="escena-velo" data-velo></div>
+          <picture class="capa capa-mesa" data-z="1"><source media="(orientation: portrait)" srcset="assets/img/escena/mesa-m.webp" width="1536" height="158" /><img src="assets/img/escena/mesa.webp" alt="" width="2560" height="263" decoding="async" /></picture>
+          <div class="capa capa-halo" data-z="1.04"></div>
+          <picture class="capa capa-portatil" data-z="1"><source media="(orientation: portrait)" srcset="assets/img/escena/portatil-m.webp" width="1200" height="767" /><img src="assets/img/escena/portatil.webp" alt="" width="1720" height="1100" decoding="async" /></picture>
+          <div class="pantalla" data-pantalla>
+            <div class="int int-barra" data-int="0.86"><span class="brand-mono"><span>L</span><span>S</span></span><b>Lovert Studio</b><i>Diseño</i><i>Desarrollo</i><i>Mantenimiento</i></div>
+            <div class="int int-titulo" data-int="0.92"><p>Ejemplos de <em>diseño web</em></p><small>Portadas conceptuales para marcas ficticias.</small></div>
+            <div class="vent vent-a" data-int="1"><img src="assets/img/concepto-casa-olmara.webp" alt="" width="1050" height="747" decoding="async" /></div>
+            <div class="vent vent-b" data-int="1.08"><img src="assets/img/concepto-forno-lume.webp" alt="" width="1160" height="825" decoding="async" /></div>
+            <div class="brillo" data-brillo></div>
+            <div class="arranque"><span class="brand-mono"><span>L</span><span>S</span></span></div>
+          </div>
+          <div class="tunel" data-tunel>
+            <i class="marco" data-t="1.35" data-x="0" data-y="0"></i><i class="marco" data-t="1.75" data-x="0" data-y="0"></i><i class="marco" data-t="2.2" data-x="0" data-y="0"></i><i class="marco" data-t="2.7" data-x="0" data-y="0"></i><i class="marco" data-t="3.25" data-x="0" data-y="0"></i>
+            <div class="vent vent-c" data-t="1.75" data-x="-0.36" data-y="-0.2"><img src="assets/img/concepto-nara-forma.webp" alt="" width="1160" height="725" decoding="async" /></div>
+            <div class="vent vent-d" data-t="2.25" data-x="0.38" data-y="0.16"><img src="assets/img/concepto-bruma-sur.webp" alt="" width="1160" height="725" decoding="async" /></div>
+            <div class="vent vent-e" data-t="2.75" data-x="-0.3" data-y="0.26"><img src="assets/img/concepto-kinevia.webp" alt="" width="1160" height="725" decoding="async" /></div>
+          </div>
+          <div class="pixeles" data-pixeles></div>
+          <img class="capa capa-telefono" data-z="0.9" src="assets/img/escena/telefono.webp" alt="" width="558" height="942" decoding="async" />
+          <img class="capa capa-taza" data-z="0.78" src="assets/img/escena/taza.webp" alt="" width="356" height="290" decoding="async" />
+          <img class="capa capa-libros" data-z="0.72" src="assets/img/escena/libros.webp" alt="" width="720" height="270" decoding="async" />
+          <div class="escena-amanecer"></div>
+        </div>
+
+        <div class="container portal-copy" data-portal-copy>
+          <h1 class="hero-title" id="hero-title">
+            <span class="sr-only">Diseño web a medida.</span>
+            <span class="line" data-hero-line aria-hidden="true"><span class="word"><span class="ch" style="--i:0">D</span><span class="ch" style="--i:1">i</span><span class="ch" style="--i:2">s</span><span class="ch" style="--i:3">e</span><span class="ch" style="--i:4">ñ</span><span class="ch" style="--i:5">o</span></span> <span class="word"><span class="ch" style="--i:6">w</span><span class="ch" style="--i:7">e</span><span class="ch" style="--i:8">b</span></span></span>
+            <span class="line" data-hero-line aria-hidden="true"><em><span class="word"><span class="ch" style="--i:9">a</span></span> <span class="word"><span class="ch" style="--i:10">m</span><span class="ch" style="--i:11">e</span><span class="ch" style="--i:12">d</span><span class="ch" style="--i:13">i</span><span class="ch" style="--i:14">d</span><span class="ch" style="--i:15">a</span><span class="ch" style="--i:16">.</span></span></em></span>
+          </h1>
+          <p class="hero-sub">Diseñamos, desarrollamos y mantenemos páginas&nbsp;web para empresas y negocios.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contacto" data-magnetic>Pedir presupuesto</a>
+            <a class="btn btn-outline" href="#tarifas">Ver tarifas</a>
+          </div>
+        </div>
+        <a class="hero-scroll" href="#intro" data-hero-scroll>
+          <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+          <span>Desliza para entrar</span>
+        </a>
+
+        <!-- Lo que hay dentro de la pantalla -->
+        <div class="dentro" data-dentro>
+          <h2 class="sr-only">Qué hacemos</h2>
+          <p class="manifesto" data-manifiesto><span class="frase">Tu web suele ser el primer lugar</span> <span class="frase">donde alguien conoce tu negocio.</span> <span class="frase">La diseñamos para que se entienda <span class="nowrap"><em>a la primera</em>,</span></span> <span class="frase">funcione en cualquier pantalla</span> <span class="frase">y siga al día mucho después del lanzamiento.</span></p>
+        </div>
+        <div class="cota" data-cota aria-hidden="true">
+          <span class="cota-tick"></span><span class="cota-line cota-line--l"></span>
+          <span class="cota-label">Tu pantalla · <b data-cota-w>1440</b> × <b data-cota-h>900</b> px</span>
+          <span class="cota-line cota-line--r"></span><span class="cota-tick"></span>
+        </div>
+      </section>
+      <span class="ancla-intro" id="intro"></span>
+    </div>
+
+    <section class="intro section-dark" aria-label="Cómo son nuestras webs">
+      <div class="container">
+        <ul class="pillars">
+          <li class="pillar reveal" style="--d:0">
+            <h3 class="pillar-title">Diseño propio</h3>
+            <p>Cada web parte de tu marca y de lo que buscan tus clientes.</p>
+          </li>
+          <li class="pillar reveal" style="--d:1">
+            <h3 class="pillar-title">Pensada para el móvil</h3>
+            <p>Se lee y se usa igual de bien en el teléfono, la tableta y el ordenador.</p>
+          </li>
+          <li class="pillar reveal" style="--d:2">
+            <h3 class="pillar-title">Siempre al día</h3>
+            <p>Una cuota mensual cubre el mantenimiento y la gestión de tu web.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== CINTA ===================== -->
+    <div class="marquee" data-marquee aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Diseño web</span><i></i><span><em>a medida</em></span><i></i><span>Desarrollo</span><i></i><span>Mantenimiento</span><i></i><span><em>rendimiento</em></span><i></i><span>Accesibilidad</span><i></i><span><em>reservas</em></span><i></i><span>Alojamiento</span><i></i>
+        </div>
+        <div class="marquee-group">
+          <span>Diseño web</span><i></i><span><em>a medida</em></span><i></i><span>Desarrollo</span><i></i><span>Mantenimiento</span><i></i><span><em>rendimiento</em></span><i></i><span>Accesibilidad</span><i></i><span><em>reservas</em></span><i></i><span>Alojamiento</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SERVICIOS ===================== -->
+    <section class="services section" id="servicios" aria-labelledby="servicios-title">
+      <div class="container">
+        <header class="section-head section-head--row">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow-num">01</span>Servicios</p>
+            <h2 class="section-title" id="servicios-title" data-split>Tu web, <em>de principio a fin.</em></h2>
+          </div>
+          <p class="section-lead reveal">Del primer boceto al mantenimiento: un mismo estudio se ocupa de todo el recorrido, con lo que tu empresa necesita y nada más.</p>
+        </header>
+
+        <div class="taller">
+          <div class="taller-fijo">
+          <div class="taller-escena" data-taller data-fase="6" aria-hidden="true">
+            <div class="taller-luz"></div>
+            <div class="nav-ventana">
+              <div class="nav-barra"><i></i><i></i><i></i><span data-mi-url>tu-negocio</span></div>
+              <div class="muestra">
+                <div class="mu mu-menu"><b data-mi-negocio>Tu negocio</b><span></span><span></span><span></span></div>
+                <div class="mu mu-texto"><p>Hecho a mano,<br><em>contado bien.</em></p><small></small><small></small></div>
+                <div class="mu mu-boton"><span>Contactar</span></div>
+                <div class="mu mu-foto"><img src="assets/img/escena/detalle-taza.webp" alt="" width="550" height="404" loading="lazy" decoding="async" /><img class="mu-foto2" src="assets/img/escena/detalle-taza2.webp" alt="" width="550" height="404" loading="lazy" decoding="async" /></div>
+                <div class="mu mu-tarjeta mu-t1"><b></b><small></small><small></small></div>
+                <div class="mu mu-tarjeta mu-t2"><b></b><small></small><small></small></div>
+                <div class="mu mu-tarjeta mu-t3"><b></b><small></small><small></small></div>
+                <span class="cursor"><svg viewBox="0 0 16 18"><path d="M1 1l13 7.2-5.8 1.5L5.4 16z"/></svg><i>LS</i></span>
+              </div>
+            </div>
+            <div class="codigo"><span style="--w:46%"><b></b></span><span style="--w:70%"></span><span style="--w:58%"></span><span style="--w:82%"><b></b></span><span style="--w:40%"></span><span style="--w:64%"></span><span style="--w:30%"><b></b></span></div>
+            <div class="movil"><div class="movil-in">
+              <div class="mu-menu"><b data-mi-negocio>Tu negocio</b><span></span></div>
+              <div class="mu-foto"><img src="assets/img/escena/detalle-taza.webp" alt="" width="550" height="404" loading="lazy" decoding="async" /><img class="mu-foto2" src="assets/img/escena/detalle-taza2.webp" alt="" width="550" height="404" loading="lazy" decoding="async" /></div>
+              <p>Hecho a mano,<br><em>contado bien.</em></p>
+              <div class="mu-boton"><span>Contactar</span></div>
+              <div class="mu-tarjeta"><b></b><small></small><small></small></div>
+            </div></div>
+            <ul class="avisos"><li><svg class="icon"><use href="#i-check"/></svg>Certificado SSL activo</li><li><svg class="icon"><use href="#i-check"/></svg>Foto de portada cambiada</li><li><svg class="icon"><use href="#i-check"/></svg>Mantenimiento al día</li></ul>
+          </div>
+          <form class="prueba" data-prueba autocomplete="off">
+            <label for="p-negocio">Pruébalo con tu negocio</label>
+            <input id="p-negocio" type="text" maxlength="22" placeholder="Escribe su nombre" enterkeyhint="done" spellcheck="false" data-prueba-nombre />
+            <fieldset><legend class="sr-only">Color de la web de ejemplo</legend>
+              <label class="tono" style="--t:#2f49f2"><input type="radio" name="tono" value="#2f49f2" checked /><span class="sr-only">Azul</span></label><label class="tono" style="--t:#c2410c"><input type="radio" name="tono" value="#c2410c" /><span class="sr-only">Cobre</span></label><label class="tono" style="--t:#0f766e"><input type="radio" name="tono" value="#0f766e" /><span class="sr-only">Turquesa</span></label><label class="tono" style="--t:#a3195b"><input type="radio" name="tono" value="#a3195b" /><span class="sr-only">Granate</span></label><label class="tono" style="--t:#12161d"><input type="radio" name="tono" value="#12161d" /><span class="sr-only">Negro</span></label>
+            </fieldset>
+          </form>
+          </div>
+          <ol class="taller-pasos">
+            <li class="paso"><i class="marca" data-fase-marca="0" style="--m:0%" aria-hidden="true"></i><i class="marca" data-fase-marca="1" style="--m:33%" aria-hidden="true"></i><i class="marca" data-fase-marca="2" style="--m:67%" aria-hidden="true"></i>
+              <div class="paso-in"><span class="paso-num" aria-hidden="true">01</span>
+                <h3 class="service-title">Diseño web</h3>
+                <p>Ordenamos el contenido y le damos forma a partir de tu identidad, para que tus clientes entiendan qué ofreces y sepan qué hacer a continuación.</p>
+                <ul class="tags" aria-label="Incluye">
+                  <li>Estructura de páginas</li><li>Diseño visual a medida</li><li>Versión móvil</li><li>Prototipo para revisar</li>
+                </ul>
+                <a class="service-link" href="#contacto" data-service="Diseño web">Consultar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> sobre diseño web</span></a></div>
+            </li>
+            <li class="paso"><i class="marca" data-fase-marca="3" style="--m:0%" aria-hidden="true"></i><i class="marca" data-fase-marca="4" style="--m:50%" aria-hidden="true"></i>
+              <div class="paso-in"><span class="paso-num" aria-hidden="true">02</span>
+                <h3 class="service-title">Desarrollo web</h3>
+                <p>Convertimos el diseño en una web rápida y segura, que se adapta a cualquier pantalla y con las funciones que tu negocio necesita.</p>
+                <ul class="tags" aria-label="Incluye">
+                  <li>Carga rápida</li><li>Accesibilidad</li><li>Formularios</li><li>Reservas</li>
+                </ul>
+                <a class="service-link" href="#contacto" data-service="Desarrollo web">Consultar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> sobre desarrollo web</span></a></div>
+            </li>
+            <li class="paso"><i class="marca" data-fase-marca="5" style="--m:0%" aria-hidden="true"></i><i class="marca" data-fase-marca="6" style="--m:50%" aria-hidden="true"></i>
+              <div class="paso-in"><span class="paso-num" aria-hidden="true">03</span>
+                <h3 class="service-title">Alojamiento y mantenimiento</h3>
+                <p>Tu negocio cambia y tu web también. Con una cuota mensual nos ocupamos del mantenimiento y la gestión: cada modalidad detalla qué incluye, y los límites quedan por escrito en tu presupuesto.</p>
+                <ul class="tags" aria-label="Incluye">
+                  <li>Alojamiento</li><li>Dominio</li><li>Certificado SSL</li><li>Mantenimiento técnico</li><li>Cambios de contenido</li>
+                </ul>
+                <a class="service-link" href="#contacto" data-service="Mantenimiento">Consultar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> sobre alojamiento y mantenimiento</span></a></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROCESO ===================== -->
+    <section class="process section-dark" id="proceso" aria-labelledby="proceso-title" data-process>
+      <div class="process-inner">
+        <div class="container process-head">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow-num">02</span>Proceso</p>
+            <h2 class="section-title" id="proceso-title" data-split>Así trabajamos, <em>paso a paso.</em></h2>
+          </div>
+          <p class="section-lead reveal">Elijas la modalidad que elijas, primero conocemos tu empresa y después ajustamos la propuesta a lo que tu web necesita.</p>
+        </div>
+
+        <div class="process-viewport">
+          <div class="process-track" data-process-track>
+            <ol class="process-steps" data-process-steps>
+              <li class="guia" data-guia aria-hidden="true" role="presentation"><svg viewBox="0 0 16 18"><path d="M1 1l13 7.2-5.8 1.5L5.4 16z"/></svg><i data-guia-t>Escuchamos</i></li>
+              <li class="process-step" data-process-step>
+                <div class="lienzo lienzo-1" data-lienzo aria-hidden="true"><div class="lienzo-in"><p class="z bu" style="--i:0">Hola, necesito una web</p><p class="z bu bu--ls" style="--i:2">¿A qué se dedica tu empresa?</p><p class="z bu bu--pts" style="--i:4"><i></i><i></i><i></i></p></div></div>
+                <span class="cable" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 0 C58 0 42 100 100 100"/></svg><svg class="vivo" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 0 C58 0 42 100 100 100"/></svg></span>
+                <span class="process-num" aria-hidden="true">01</span>
+                <div class="process-body">
+                  <p class="process-tag">Sin compromiso</p>
+                  <h3 class="process-title">Primer contacto</h3>
+                  <p>Nos cuentas qué hace tu empresa, a quién te diriges y qué esperas de tu web. Una conversación para conocernos.</p>
+                </div>
+              </li>
+              <li class="process-step" data-process-step>
+                <div class="lienzo lienzo-2" data-lienzo aria-hidden="true"><div class="lienzo-in"><p class="z bus" style="--i:0"><svg class="icon"><use href="#i-lupa"/></svg>Tu cliente</p><ul class="bar"><li class="z" style="--i:1;--v:.86"><b></b>Qué busca</li><li class="z" style="--i:2;--v:.62"><b></b>Qué compara</li><li class="z" style="--i:3;--v:.4"><b></b>Qué le frena</li></ul></div></div>
+                <span class="cable" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 100 C58 100 42 0 100 0"/></svg><svg class="vivo" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 100 C58 100 42 0 100 0"/></svg></span>
+                <span class="process-num" aria-hidden="true">02</span>
+                <div class="process-body">
+                  <p class="process-tag">Tu sector y tus clientes</p>
+                  <h3 class="process-title">Estudio de tu empresa</h3>
+                  <p>Analizamos tu negocio, tu competencia y lo que buscan tus clientes para saber qué tiene que conseguir tu web.</p>
+                </div>
+              </li>
+              <li class="process-step" data-process-step>
+                <div class="lienzo lienzo-3" data-lienzo aria-hidden="true"><div class="lienzo-in"><div class="vieja"><i></i><i></i><i></i><i></i><i></i></div><span class="escaner"></span><p class="z nt nt1" style="--i:2">Contenidos</p><p class="z nt nt2" style="--i:4">Velocidad</p><p class="z nt nt3" style="--i:6">Versión móvil</p></div></div>
+                <span class="cable" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 0 C58 0 42 100 100 100"/></svg><svg class="vivo" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 0 C58 0 42 100 100 100"/></svg></span>
+                <span class="process-num" aria-hidden="true">03</span>
+                <div class="process-body">
+                  <p class="process-tag">Si ya tienes una</p>
+                  <h3 class="process-title">Análisis de tu web actual</h3>
+                  <p>Revisamos qué funciona y qué no: contenidos, diseño, velocidad y versión móvil.</p>
+                </div>
+              </li>
+              <li class="process-step" data-process-step>
+                <div class="lienzo lienzo-4" data-lienzo aria-hidden="true"><div class="lienzo-in"><div class="bq"><i class="z q1" style="--i:0"></i><i class="z q2" style="--i:1"></i><i class="z q3" style="--i:2"></i><i class="z q4" style="--i:3"></i><i class="z q5" style="--i:3"></i><i class="z q6" style="--i:4"></i></div><ul class="fun"><li class="z" style="--i:4">Reservas<b></b></li><li class="z" style="--i:5">Formularios<b></b></li><li class="z" style="--i:6">Idiomas<b></b></li></ul></div></div>
+                <span class="cable" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 100 C58 100 42 0 100 0"/></svg><svg class="vivo" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 100 C58 100 42 0 100 0"/></svg></span>
+                <span class="process-num" aria-hidden="true">04</span>
+                <div class="process-body">
+                  <p class="process-tag">Lo decidimos contigo</p>
+                  <h3 class="process-title">Diseño y funcionalidades</h3>
+                  <p>Definimos la estructura, el estilo y las funciones que de verdad necesitas: reservas, formularios, idiomas…</p>
+                </div>
+              </li>
+              <li class="process-step" data-process-step>
+                <div class="lienzo lienzo-5" data-lienzo aria-hidden="true"><div class="lienzo-in"><div class="dc"><span class="brand-mono"><span>L</span><span>S</span></span><ul><li class="z" style="--i:1">Pago inicial<svg class="icon"><use href="#i-check"/></svg></li><li class="z" style="--i:2">Cuota mensual<svg class="icon"><use href="#i-check"/></svg></li><li class="z" style="--i:3">Qué incluye<svg class="icon"><use href="#i-check"/></svg></li></ul></div></div></div>
+                <span class="cable" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 0 C58 0 42 100 100 100"/></svg><svg class="vivo" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 0 C58 0 42 100 100 100"/></svg></span>
+                <span class="process-num" aria-hidden="true">05</span>
+                <div class="process-body">
+                  <p class="process-tag">Por escrito y detallado</p>
+                  <h3 class="process-title">Presupuesto definitivo</h3>
+                  <p>Partimos de la modalidad que mejor encaja y la ajustamos a tu proyecto: pago inicial, cuota mensual y qué incluye cada parte.</p>
+                </div>
+              </li>
+              <li class="process-step" data-process-step>
+                <div class="lienzo lienzo-6" data-lienzo aria-hidden="true"><div class="lienzo-in"><div class="cd"><i class="z" style="--i:0;--w:52%"></i><i class="z" style="--i:1;--w:80%"></i><i class="z" style="--i:2;--w:64%"></i><i class="z" style="--i:3;--w:88%"></i><i class="z" style="--i:4;--w:46%"></i></div><div class="z ds" style="--i:3"><i></i><i></i><i></i><i></i></div><div class="z ph" style="--i:5"><i></i><i></i><i></i></div></div></div>
+                <span class="cable" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 100 C58 100 42 0 100 0"/></svg><svg class="vivo" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 100 C58 100 42 0 100 0"/></svg></span>
+                <span class="process-num" aria-hidden="true">06</span>
+                <div class="process-body">
+                  <p class="process-tag">Con tu visto bueno</p>
+                  <h3 class="process-title">Desarrollo de tu web</h3>
+                  <p>Construimos la web, la probamos en móvil, tableta y ordenador, y la revisas antes de publicarla.</p>
+                </div>
+              </li>
+              <li class="process-step" data-process-step>
+                <div class="lienzo lienzo-7" data-lienzo aria-hidden="true"><div class="lienzo-in"><div class="z pb" style="--i:0"><span></span>Publicada</div><p class="z url" style="--i:1" data-mi-url>tu-negocio</p><div class="lat"><b class="z" style="--i:2">Al día</b><i class="z" style="--i:2.0"></i><i class="z" style="--i:2.25"></i><i class="z" style="--i:2.5"></i><i class="z" style="--i:2.75"></i><i class="z" style="--i:3.0"></i><i class="z" style="--i:3.25"></i><i class="z" style="--i:3.5"></i><i class="z" style="--i:3.75"></i><i class="z" style="--i:4.0"></i><i class="z" style="--i:4.25"></i><i class="z" style="--i:4.5"></i><i class="z" style="--i:4.75"></i><i class="z" style="--i:5.0"></i><i class="z" style="--i:5.25"></i><i class="z" style="--i:5.5"></i><i class="z" style="--i:5.75"></i><i class="z" style="--i:6.0"></i><i class="z" style="--i:6.25"></i><i class="z" style="--i:6.5"></i><i class="z" style="--i:6.75"></i><i class="z" style="--i:7.0"></i><i class="z" style="--i:7.25"></i></div></div></div>
+                <span class="cable" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 0 C58 0 42 100 100 100"/></svg><svg class="vivo" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 0 C58 0 42 100 100 100"/></svg></span>
+                <span class="process-num" aria-hidden="true">07</span>
+                <div class="process-body">
+                  <p class="process-tag">Según lo acordado</p>
+                  <h3 class="process-title">Alojamiento y mantenimiento</h3>
+                  <p>Publicamos tu web y, con la cuota mensual, la mantenemos al día según la modalidad que hayas elegido.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="process-cta">
+              <p class="process-cta-kicker">Todo empieza por el paso 01</p>
+              <p class="process-cta-title">¿Damos <em>el primero?</em></p>
+              <a class="btn btn-light" href="#contacto" data-magnetic>Solicitar presupuesto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="container process-foot">
+          <nav class="process-bar" aria-label="Fases del proceso"><span data-process-fill aria-hidden="true"></span><button type="button" data-ir="0" data-verbo="Escuchamos"><i aria-hidden="true"></i><span>Primer contacto</span></button><button type="button" data-ir="1" data-verbo="Investigamos"><i aria-hidden="true"></i><span>Estudio de tu empresa</span></button><button type="button" data-ir="2" data-verbo="Revisamos"><i aria-hidden="true"></i><span>Análisis de tu web actual</span></button><button type="button" data-ir="3" data-verbo="Diseñamos"><i aria-hidden="true"></i><span>Diseño y funcionalidades</span></button><button type="button" data-ir="4" data-verbo="Concretamos"><i aria-hidden="true"></i><span>Presupuesto definitivo</span></button><button type="button" data-ir="5" data-verbo="Construimos"><i aria-hidden="true"></i><span>Desarrollo de tu web</span></button><button type="button" data-ir="6" data-verbo="Cuidamos"><i aria-hidden="true"></i><span>Alojamiento y mantenimiento</span></button></nav>
+          <p class="process-count" aria-hidden="true"><span data-process-current>01</span> / 07</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROYECTOS ===================== -->
+    <section class="projects section" id="proyectos" aria-labelledby="proyectos-title">
+      <div class="container projects-grid">
+        <header class="projects-head">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow-num">03</span>Proyectos</p>
+            <h2 class="section-title" id="proyectos-title" data-split>Ejemplos de <em>diseño web</em></h2>
+          </div>
+          <p class="section-lead reveal">Portadas conceptuales que diseñamos para marcas ficticias. Muestran cómo adaptamos el lenguaje visual a cada sector. Ábrelas para verlas en grande.</p>
+          <p class="projects-now" data-projects-now aria-hidden="true"><b data-now-n>01</b><span> / 05</span><em data-now-t>Casa Olmara</em></p>
+        </header>
+
+        <ul class="project-grid">
+          <li class="project">
+            <button class="project-open" type="button" data-project
+              data-src="assets/img/concepto-casa-olmara.webp"
+              aria-label="Ampliar concepto: Casa Olmara, hotel rural" aria-haspopup="dialog"
+              data-title="Casa Olmara" data-sector="Hotel rural"
+              data-text="La portada muestra el entorno y permite explorar las habitaciones o reservar directamente."
+              data-alt="Concepto de portada para Casa Olmara: casa rural de piedra con piscina y el titular «El lujo de ir despacio».">
+              <span class="lap"><span class="lap-tapa" data-tapa><img src="assets/img/concepto-casa-olmara.webp" alt="" width="1050" height="747" loading="lazy" decoding="async" /><span class="lap-sombra" data-sombra></span></span><span class="lap-base"></span></span>
+              <span class="project-meta"><span class="project-title">Casa Olmara</span><span class="project-sector">Hotel rural</span></span>
+            </button>
+          </li>
+          <li class="project">
+            <button class="project-open" type="button" data-project
+              data-src="assets/img/concepto-bruma-sur.webp"
+              aria-label="Ampliar concepto: Bruma Sur, marca de café" aria-haspopup="dialog"
+              data-title="Bruma Sur" data-sector="Marca de café"
+              data-text="El color del envase guía la mirada y la marca se reconoce al primer vistazo."
+              data-alt="Concepto de portada para Bruma Sur: bolsa de café roja sobre fondo amarillo y el titular «Café con acento».">
+              <span class="lap"><span class="lap-tapa" data-tapa><img src="assets/img/concepto-bruma-sur.webp" alt="" width="1160" height="725" loading="lazy" decoding="async" /><span class="lap-sombra" data-sombra></span></span><span class="lap-base"></span></span>
+              <span class="project-meta"><span class="project-title">Bruma Sur</span><span class="project-sector">Marca de café</span></span>
+            </button>
+          </li>
+          <li class="project">
+            <button class="project-open" type="button" data-project
+              data-src="assets/img/concepto-kinevia.webp"
+              aria-label="Ampliar concepto: Kinévia, clínica de fisioterapia" aria-haspopup="dialog"
+              data-title="Kinévia" data-sector="Clínica de fisioterapia"
+              data-text="La especialidad se identifica de un vistazo y el botón para pedir cita está siempre a mano."
+              data-alt="Concepto de portada para Kinévia: mujer estirándose frente al cielo y el titular «Vuelve a moverte».">
+              <span class="lap"><span class="lap-tapa" data-tapa><img src="assets/img/concepto-kinevia.webp" alt="" width="1160" height="725" loading="lazy" decoding="async" /><span class="lap-sombra" data-sombra></span></span><span class="lap-base"></span></span>
+              <span class="project-meta"><span class="project-title">Kinévia</span><span class="project-sector">Fisioterapia</span></span>
+            </button>
+          </li>
+          <li class="project">
+            <button class="project-open" type="button" data-project
+              data-src="assets/img/concepto-forno-lume.webp"
+              aria-label="Ampliar concepto: Forno Lume, pizzería" aria-haspopup="dialog"
+              data-title="Forno Lume" data-sector="Pizzería"
+              data-text="Una pizza en primer plano abre el apetito y dos botones llevan a la carta o a la reserva."
+              data-alt="Concepto de portada para Forno Lume: pizza napolitana en primer plano y el titular «Fuego lento, masa viva».">
+              <span class="lap"><span class="lap-tapa" data-tapa><img src="assets/img/concepto-forno-lume.webp" alt="" width="1160" height="825" loading="lazy" decoding="async" /><span class="lap-sombra" data-sombra></span></span><span class="lap-base"></span></span>
+              <span class="project-meta"><span class="project-title">Forno Lume</span><span class="project-sector">Pizzería</span></span>
+            </button>
+          </li>
+          <li class="project">
+            <button class="project-open" type="button" data-project
+              data-src="assets/img/concepto-nara-forma.webp"
+              aria-label="Ampliar concepto: Nara Forma, estudio de arquitectura" aria-haspopup="dialog"
+              data-title="Nara Forma" data-sector="Estudio de arquitectura"
+              data-text="Una fotografía a gran escala presenta el estilo del estudio e invita a recorrer sus proyectos."
+              data-alt="Concepto de portada para Nara Forma: casa de hormigón entre pinos bajo el nombre del estudio en grandes letras.">
+              <span class="lap"><span class="lap-tapa" data-tapa><img src="assets/img/concepto-nara-forma.webp" alt="" width="1160" height="725" loading="lazy" decoding="async" /><span class="lap-sombra" data-sombra></span></span><span class="lap-base"></span></span>
+              <span class="project-meta"><span class="project-title">Nara Forma</span><span class="project-sector">Arquitectura</span></span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== TARIFAS ===================== -->
+    <section class="plans section section-dark" id="tarifas" aria-labelledby="tarifas-title" data-plans>
+      <div class="container">
+        <header class="section-head section-head--row plans-head">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow-num">04</span>Tarifas de lanzamiento</p>
+            <h2 class="section-title" id="tarifas-title" data-split>Una web del tamaño <em>de tu negocio.</em></h2>
+          </div>
+          <p class="section-lead reveal">Cuatro modalidades con un pago inicial por el desarrollo y una cuota mensual por el mantenimiento y la gestión. Elige una web para ver qué incluye.</p>
+        </header>
+
+        <div class="plans-stage" data-plans-stage>
+          <div class="plans-luz" aria-hidden="true"><span class="plans-rayo"></span></div>
+          <div class="plans-skyline" role="tablist" aria-label="Modalidades de contratación">
+            <button class="plan-tab" type="button" role="tab" id="tab-basica" aria-controls="plan-basica" aria-selected="false" tabindex="-1" data-plan-tab="basica">
+              <span class="fz" data-fz aria-hidden="true">
+                <svg class="fz-plano" viewBox="0 0 140 290"><path class="p-det" d="M28 180h84v26h-84zM56 206q14 -15 26 -5t30 -9V206H56zM94.6 187a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0zM33 186h30v3.4h-30zM33 191.4h21v3.4h-21zM33 198h15v4.6h-15zM33 209.5h23v14h-23zM33 226.1h17v1.7h-17zM33 229.3h21v1.2h-21zM58.5 209.5h23v14h-23zM58.5 226.1h17v1.7h-17zM58.5 229.3h21v1.2h-21zM84 209.5h23v14h-23zM84 226.1h17v1.7h-17zM84 229.3h21v1.2h-21zM33 239h26v3h-26zM33 243.6h19v3h-19zM69 239h38v1.3h-38zM69 242.6h35v1.3h-35zM69 246.2h38v1.3h-38zM69 249.8h24v1.3h-24zM28 262.5h84v27h-84zM33 267.5h24v3h-24zM33 272.5h18v1.4h-18zM69 266.9h38v4.4h-38zM69 273.1h38v4.4h-38zM69 279.5h17v4.8h-17z"/><path class="p-out" pathLength="1" d="M28 290v-116a3 3 0 0 1 3 -3h78a3 3 0 0 1 3 3v116z"/></svg>
+                <svg class="fz-obra" viewBox="0 0 140 290"><path class="m-papel" d="M28 290v-116a3 3 0 0 1 3 -3h78a3 3 0 0 1 3 3v116z"/><circle cx="33" cy="175.6" r="1.1" class="m-punto"/><circle cx="37" cy="175.6" r="1.1" class="m-punto"/><circle cx="41" cy="175.6" r="1.1" class="m-punto"/><rect x="52" y="173.8" width="40" height="3.6" rx="1.8" class="m-dia"/><g class="bl" style="--k:3"><rect x="28" y="180" width="84" height="26" class="m-foto"/><path d="M56 206q14 -15 26 -5t30 -9V206H56z" class="m-bruma"/><circle cx="98" cy="187" r="3.4" class="m-sol"/><rect x="33" y="186" width="30" height="3.4" rx="0.8" class="m-crema"/><rect x="33" y="191.4" width="21" height="3.4" rx="0.8" class="m-crema"/><rect x="33" y="198" width="15" height="4.6" rx="1.4" class="m-azul"/></g><g class="bl" style="--k:2"><rect x="33" y="209.5" width="23" height="14" rx="1.4" class="m-arena"/><rect x="33" y="226.1" width="17" height="1.7" rx="0.8" class="m-tinta"/><rect x="33" y="229.3" width="21" height="1.2" rx="0.8" class="m-suave"/><rect x="58.5" y="209.5" width="23" height="14" rx="1.4" class="m-azulc"/><rect x="58.5" y="226.1" width="17" height="1.7" rx="0.8" class="m-tinta"/><rect x="58.5" y="229.3" width="21" height="1.2" rx="0.8" class="m-suave"/><rect x="84" y="209.5" width="23" height="14" rx="1.4" class="m-metal"/><rect x="84" y="226.1" width="17" height="1.7" rx="0.8" class="m-tinta"/><rect x="84" y="229.3" width="21" height="1.2" rx="0.8" class="m-suave"/></g><g class="bl" style="--k:1"><rect x="33" y="239" width="26" height="3" rx="0.8" class="m-tinta"/><rect x="33" y="243.6" width="19" height="3" rx="0.8" class="m-tinta"/><rect x="69" y="239" width="38" height="1.3" rx="0.8" class="m-suave"/><rect x="69" y="242.6" width="35" height="1.3" rx="0.8" class="m-suave"/><rect x="69" y="246.2" width="38" height="1.3" rx="0.8" class="m-suave"/><rect x="69" y="249.8" width="24" height="1.3" rx="0.8" class="m-suave"/></g><g class="bl" style="--k:0"><rect x="28" y="262.5" width="84" height="27" class="m-noche"/><rect x="33" y="267.5" width="24" height="3" rx="0.8" class="m-crema"/><rect x="33" y="272.5" width="18" height="1.4" rx="0.8" class="m-arena"/><rect x="69" y="266.9" width="38" height="4.4" rx="1" class="m-campo"/><rect x="69" y="273.1" width="38" height="4.4" rx="1" class="m-campo"/><rect x="69" y="279.5" width="17" height="4.8" rx="1.4" class="m-azul"/></g></svg>
+                <span class="fz-cota"><i>Hasta 4 secciones</i></span>
+              </span>
+              <span class="plan-tab-text">
+                <span class="plan-tab-name">Básica</span>
+                <span class="plan-tab-price"><small>desde</small> <b>199&nbsp;€</b> <span>+ 39&nbsp;€/mes</span></span>
+              </span>
+            </button>
+            <button class="plan-tab" type="button" role="tab" id="tab-profesional" aria-controls="plan-profesional" aria-selected="true" tabindex="0" data-plan-tab="profesional">
+              <span class="fz" data-fz aria-hidden="true">
+                <svg class="fz-plano" viewBox="0 0 140 290"><path class="p-det" d="M28 97.5h84v26h-84zM56 123.5q14 -15 26 -5t30 -9V123.5H56zM94.6 104.5a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0zM33 103.5h30v3.4h-30zM33 108.9h21v3.4h-21zM33 115.5h15v4.6h-15zM33 127h23v14h-23zM33 143.6h17v1.7h-17zM33 146.8h21v1.2h-21zM58.5 127h23v14h-23zM58.5 143.6h17v1.7h-17zM58.5 146.8h21v1.2h-21zM84 127h23v14h-23zM84 143.6h17v1.7h-17zM84 146.8h21v1.2h-21zM33 156.5h26v3h-26zM33 161.1h19v3h-19zM69 156.5h38v1.3h-38zM69 160.1h35v1.3h-35zM69 163.7h38v1.3h-38zM69 167.3h24v1.3h-24zM33 182h31v21h-31zM66 182h19v9.6h-19zM66 193.4h19v9.6h-19zM87 182h20v21h-20zM28 207.5h84v26h-84zM44 214.5h52v2.4h-52zM50 219.1h40v2.4h-40zM62 225.5h16v1.4h-16zM33 238h40v1.8h-40zM103 238h4v1.8h-4zM33 241.6h74v0.5h-74zM33 243.8h47v1.8h-47zM103 243.8h4v1.8h-4zM33 247.4h74v0.5h-74zM33 249.6h34v1.8h-34zM103 249.6h4v1.8h-4zM33 253.2h74v0.5h-74zM33 255.4h43v1.8h-43zM103 255.4h4v1.8h-4zM33 259h74v0.5h-74zM28 262.5h84v27h-84zM33 267.5h24v3h-24zM33 272.5h18v1.4h-18zM69 266.9h38v4.4h-38zM69 273.1h38v4.4h-38zM69 279.5h17v4.8h-17z"/><path class="p-out" pathLength="1" d="M28 290v-198.5a3 3 0 0 1 3 -3h78a3 3 0 0 1 3 3v198.5z"/></svg>
+                <svg class="fz-obra" viewBox="0 0 140 290"><path class="m-papel" d="M28 290v-198.5a3 3 0 0 1 3 -3h78a3 3 0 0 1 3 3v198.5z"/><circle cx="33" cy="93.1" r="1.1" class="m-punto"/><circle cx="37" cy="93.1" r="1.1" class="m-punto"/><circle cx="41" cy="93.1" r="1.1" class="m-punto"/><rect x="52" y="91.3" width="40" height="3.6" rx="1.8" class="m-dia"/><g class="bl" style="--k:6"><rect x="28" y="97.5" width="84" height="26" class="m-foto"/><path d="M56 123.5q14 -15 26 -5t30 -9V123.5H56z" class="m-bruma"/><circle cx="98" cy="104.5" r="3.4" class="m-sol"/><rect x="33" y="103.5" width="30" height="3.4" rx="0.8" class="m-crema"/><rect x="33" y="108.9" width="21" height="3.4" rx="0.8" class="m-crema"/><rect x="33" y="115.5" width="15" height="4.6" rx="1.4" class="m-azul"/></g><g class="bl" style="--k:5"><rect x="33" y="127" width="23" height="14" rx="1.4" class="m-arena"/><rect x="33" y="143.6" width="17" height="1.7" rx="0.8" class="m-tinta"/><rect x="33" y="146.8" width="21" height="1.2" rx="0.8" class="m-suave"/><rect x="58.5" y="127" width="23" height="14" rx="1.4" class="m-azulc"/><rect x="58.5" y="143.6" width="17" height="1.7" rx="0.8" class="m-tinta"/><rect x="58.5" y="146.8" width="21" height="1.2" rx="0.8" class="m-suave"/><rect x="84" y="127" width="23" height="14" rx="1.4" class="m-metal"/><rect x="84" y="143.6" width="17" height="1.7" rx="0.8" class="m-tinta"/><rect x="84" y="146.8" width="21" height="1.2" rx="0.8" class="m-suave"/></g><g class="bl" style="--k:4"><rect x="33" y="156.5" width="26" height="3" rx="0.8" class="m-tinta"/><rect x="33" y="161.1" width="19" height="3" rx="0.8" class="m-tinta"/><rect x="69" y="156.5" width="38" height="1.3" rx="0.8" class="m-suave"/><rect x="69" y="160.1" width="35" height="1.3" rx="0.8" class="m-suave"/><rect x="69" y="163.7" width="38" height="1.3" rx="0.8" class="m-suave"/><rect x="69" y="167.3" width="24" height="1.3" rx="0.8" class="m-suave"/></g><g class="bl" style="--k:3"><rect x="33" y="182" width="31" height="21" rx="1.4" class="m-foto"/><rect x="66" y="182" width="19" height="9.6" rx="1.4" class="m-arena"/><rect x="66" y="193.4" width="19" height="9.6" rx="1.4" class="m-azulc"/><rect x="87" y="182" width="20" height="21" rx="1.4" class="m-metal"/></g><g class="bl" style="--k:2"><rect x="28" y="207.5" width="84" height="26" class="m-azul"/><rect x="44" y="214.5" width="52" height="2.4" rx="0.8" class="m-crema"/><rect x="50" y="219.1" width="40" height="2.4" rx="0.8" class="m-crema"/><rect x="62" y="225.5" width="16" height="1.4" rx="0.8" class="m-crema"/></g><g class="bl" style="--k:1"><rect x="33" y="238" width="40" height="1.8" rx="0.8" class="m-tinta"/><rect x="103" y="238" width="4" height="1.8" rx="0.8" class="m-azul"/><rect x="33" y="241.6" width="74" height="0.5" class="m-suave"/><rect x="33" y="243.8" width="47" height="1.8" rx="0.8" class="m-tinta"/><rect x="103" y="243.8" width="4" height="1.8" rx="0.8" class="m-azul"/><rect x="33" y="247.4" width="74" height="0.5" class="m-suave"/><rect x="33" y="249.6" width="34" height="1.8" rx="0.8" class="m-tinta"/><rect x="103" y="249.6" width="4" height="1.8" rx="0.8" class="m-azul"/><rect x="33" y="253.2" width="74" height="0.5" class="m-suave"/><rect x="33" y="255.4" width="43" height="1.8" rx="0.8" class="m-tinta"/><rect x="103" y="255.4" width="4" height="1.8" rx="0.8" class="m-azul"/><rect x="33" y="259" width="74" height="0.5" class="m-suave"/></g><g class="bl" style="--k:0"><rect x="28" y="262.5" width="84" height="27" class="m-noche"/><rect x="33" y="267.5" width="24" height="3" rx="0.8" class="m-crema"/><rect x="33" y="272.5" width="18" height="1.4" rx="0.8" class="m-arena"/><rect x="69" y="266.9" width="38" height="4.4" rx="1" class="m-campo"/><rect x="69" y="273.1" width="38" height="4.4" rx="1" class="m-campo"/><rect x="69" y="279.5" width="17" height="4.8" rx="1.4" class="m-azul"/></g></svg>
+                <span class="fz-cota"><i>Hasta 7 secciones</i></span>
+              </span>
+              <span class="plan-tab-text">
+                <span class="plan-tab-name">Profesional</span>
+                <span class="plan-tab-price"><small>desde</small> <b>399&nbsp;€</b> <span>+ 79&nbsp;€/mes</span></span>
+              </span>
+            </button>
+            <button class="plan-tab" type="button" role="tab" id="tab-premium" aria-controls="plan-premium" aria-selected="false" tabindex="-1" data-plan-tab="premium">
+              <span class="fz" data-fz aria-hidden="true">
+                <svg class="fz-plano" viewBox="0 0 140 290"><path class="p-det" d="M28 15h84v26h-84zM56 41q14 -15 26 -5t30 -9V41H56zM94.6 22a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0zM33 21h30v3.4h-30zM33 26.4h21v3.4h-21zM33 33h15v4.6h-15zM33 46.5h26v3h-26zM33 51.1h19v3h-19zM69 46.5h38v1.3h-38zM69 50.1h35v1.3h-35zM69 53.7h38v1.3h-38zM69 57.3h24v1.3h-24zM33 72h23v14h-23zM33 88.6h17v1.7h-17zM33 91.8h21v1.2h-21zM58.5 72h23v14h-23zM58.5 88.6h17v1.7h-17zM58.5 91.8h21v1.2h-21zM84 72h23v14h-23zM84 88.6h17v1.7h-17zM84 91.8h21v1.2h-21zM28 97.5h84v26h-84zM31 110.5c9 -16 17 16 26 0s17 16 26 0s17 14 26 0M65 110.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM33 127h31v21h-31zM66 127h19v9.6h-19zM66 138.4h19v9.6h-19zM87 127h20v21h-20zM33 154.5h36v21h-36zM69 154.5h38v21h-38zM68.4 154.5h1.2v21h-1.2zM65 165a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM37.4 189.4a6.6 6.6 0 1 0 13.2 0a6.6 6.6 0 1 0 -13.2 0zM37 199h14v1.8h-14zM63.4 189.4a6.6 6.6 0 1 0 13.2 0a6.6 6.6 0 1 0 -13.2 0zM63 199h14v1.8h-14zM89.4 189.4a6.6 6.6 0 1 0 13.2 0a6.6 6.6 0 1 0 -13.2 0zM89 199h14v1.8h-14zM28 207.5h84v26h-84zM44 214.5h52v2.4h-52zM50 219.1h40v2.4h-40zM62 225.5h16v1.4h-16zM33 238h40v1.8h-40zM103 238h4v1.8h-4zM33 241.6h74v0.5h-74zM33 243.8h47v1.8h-47zM103 243.8h4v1.8h-4zM33 247.4h74v0.5h-74zM33 249.6h34v1.8h-34zM103 249.6h4v1.8h-4zM33 253.2h74v0.5h-74zM33 255.4h43v1.8h-43zM103 255.4h4v1.8h-4zM33 259h74v0.5h-74zM28 262.5h84v27h-84zM33 267.5h24v3h-24zM33 272.5h18v1.4h-18zM69 266.9h38v4.4h-38zM69 273.1h38v4.4h-38zM69 279.5h17v4.8h-17z"/><path class="p-out" pathLength="1" d="M28 290v-281a3 3 0 0 1 3 -3h78a3 3 0 0 1 3 3v281z"/></svg>
+                <svg class="fz-obra" viewBox="0 0 140 290"><path class="m-papel" d="M28 290v-281a3 3 0 0 1 3 -3h78a3 3 0 0 1 3 3v281z"/><circle cx="33" cy="10.6" r="1.1" class="m-punto"/><circle cx="37" cy="10.6" r="1.1" class="m-punto"/><circle cx="41" cy="10.6" r="1.1" class="m-punto"/><rect x="52" y="8.8" width="40" height="3.6" rx="1.8" class="m-dia"/><g class="bl" style="--k:9"><rect x="28" y="15" width="84" height="26" class="m-foto"/><path d="M56 41q14 -15 26 -5t30 -9V41H56z" class="m-bruma"/><circle cx="98" cy="22" r="3.4" class="m-sol"/><rect x="33" y="21" width="30" height="3.4" rx="0.8" class="m-crema"/><rect x="33" y="26.4" width="21" height="3.4" rx="0.8" class="m-crema"/><rect x="33" y="33" width="15" height="4.6" rx="1.4" class="m-azul"/></g><g class="bl" style="--k:8"><rect x="33" y="46.5" width="26" height="3" rx="0.8" class="m-tinta"/><rect x="33" y="51.1" width="19" height="3" rx="0.8" class="m-tinta"/><rect x="69" y="46.5" width="38" height="1.3" rx="0.8" class="m-suave"/><rect x="69" y="50.1" width="35" height="1.3" rx="0.8" class="m-suave"/><rect x="69" y="53.7" width="38" height="1.3" rx="0.8" class="m-suave"/><rect x="69" y="57.3" width="24" height="1.3" rx="0.8" class="m-suave"/></g><g class="bl" style="--k:7"><rect x="33" y="72" width="23" height="14" rx="1.4" class="m-arena"/><rect x="33" y="88.6" width="17" height="1.7" rx="0.8" class="m-tinta"/><rect x="33" y="91.8" width="21" height="1.2" rx="0.8" class="m-suave"/><rect x="58.5" y="72" width="23" height="14" rx="1.4" class="m-azulc"/><rect x="58.5" y="88.6" width="17" height="1.7" rx="0.8" class="m-tinta"/><rect x="58.5" y="91.8" width="21" height="1.2" rx="0.8" class="m-suave"/><rect x="84" y="72" width="23" height="14" rx="1.4" class="m-metal"/><rect x="84" y="88.6" width="17" height="1.7" rx="0.8" class="m-tinta"/><rect x="84" y="91.8" width="21" height="1.2" rx="0.8" class="m-suave"/></g><g class="bl" style="--k:6"><rect x="28" y="97.5" width="84" height="26" class="m-noche"/><path d="M31 110.5c9 -16 17 16 26 0s17 16 26 0s17 14 26 0" class="m-onda"/><circle cx="70" cy="110.5" r="5" class="m-crema"/><path d="M68.6 107.9l4.4 2.6l-4.4 2.6z" class="m-noche"/></g><g class="bl" style="--k:5"><rect x="33" y="127" width="31" height="21" rx="1.4" class="m-foto"/><rect x="66" y="127" width="19" height="9.6" rx="1.4" class="m-arena"/><rect x="66" y="138.4" width="19" height="9.6" rx="1.4" class="m-azulc"/><rect x="87" y="127" width="20" height="21" rx="1.4" class="m-metal"/></g><g class="bl" style="--k:4"><rect x="33" y="154.5" width="36" height="21" rx="1.4" class="m-arena"/><rect x="69" y="154.5" width="38" height="21" rx="1.4" class="m-bruma"/><rect x="68.4" y="154.5" width="1.2" height="21" class="m-crema"/><circle cx="69" cy="165" r="4" class="m-azul"/></g><g class="bl" style="--k:3"><circle cx="44" cy="189.4" r="6.6" class="m-bruma"/><rect x="37" y="199" width="14" height="1.8" rx="0.8" class="m-tinta"/><circle cx="70" cy="189.4" r="6.6" class="m-arena"/><rect x="63" y="199" width="14" height="1.8" rx="0.8" class="m-tinta"/><circle cx="96" cy="189.4" r="6.6" class="m-metal"/><rect x="89" y="199" width="14" height="1.8" rx="0.8" class="m-tinta"/></g><g class="bl" style="--k:2"><rect x="28" y="207.5" width="84" height="26" class="m-azul"/><rect x="44" y="214.5" width="52" height="2.4" rx="0.8" class="m-crema"/><rect x="50" y="219.1" width="40" height="2.4" rx="0.8" class="m-crema"/><rect x="62" y="225.5" width="16" height="1.4" rx="0.8" class="m-crema"/></g><g class="bl" style="--k:1"><rect x="33" y="238" width="40" height="1.8" rx="0.8" class="m-tinta"/><rect x="103" y="238" width="4" height="1.8" rx="0.8" class="m-azul"/><rect x="33" y="241.6" width="74" height="0.5" class="m-suave"/><rect x="33" y="243.8" width="47" height="1.8" rx="0.8" class="m-tinta"/><rect x="103" y="243.8" width="4" height="1.8" rx="0.8" class="m-azul"/><rect x="33" y="247.4" width="74" height="0.5" class="m-suave"/><rect x="33" y="249.6" width="34" height="1.8" rx="0.8" class="m-tinta"/><rect x="103" y="249.6" width="4" height="1.8" rx="0.8" class="m-azul"/><rect x="33" y="253.2" width="74" height="0.5" class="m-suave"/><rect x="33" y="255.4" width="43" height="1.8" rx="0.8" class="m-tinta"/><rect x="103" y="255.4" width="4" height="1.8" rx="0.8" class="m-azul"/><rect x="33" y="259" width="74" height="0.5" class="m-suave"/></g><g class="bl" style="--k:0"><rect x="28" y="262.5" width="84" height="27" class="m-noche"/><rect x="33" y="267.5" width="24" height="3" rx="0.8" class="m-crema"/><rect x="33" y="272.5" width="18" height="1.4" rx="0.8" class="m-arena"/><rect x="69" y="266.9" width="38" height="4.4" rx="1" class="m-campo"/><rect x="69" y="273.1" width="38" height="4.4" rx="1" class="m-campo"/><rect x="69" y="279.5" width="17" height="4.8" rx="1.4" class="m-azul"/></g></svg>
+                <span class="fz-cota"><i>Hasta 10 secciones</i></span>
+              </span>
+              <span class="plan-tab-text">
+                <span class="plan-tab-name">Premium</span>
+                <span class="plan-tab-price"><small>desde</small> <b>699&nbsp;€</b> <span>+ 129&nbsp;€/mes</span></span>
+              </span>
+            </button>
+            <button class="plan-tab" type="button" role="tab" id="tab-reservas" aria-controls="plan-reservas" aria-selected="false" tabindex="-1" data-plan-tab="reservas">
+              <span class="fz" data-fz aria-hidden="true">
+                <svg class="fz-plano" viewBox="0 0 140 290"><path class="p-det" d="M28 125h84v26h-84zM56 151q14 -15 26 -5t30 -9V151H56zM94.6 132a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0zM33 131h30v3.4h-30zM33 136.4h21v3.4h-21zM33 143h15v4.6h-15zM33 154.5h23v14h-23zM33 171.1h17v1.7h-17zM33 174.3h21v1.2h-21zM58.5 154.5h23v14h-23zM58.5 171.1h17v1.7h-17zM58.5 174.3h21v1.2h-21zM84 154.5h23v14h-23zM84 171.1h17v1.7h-17zM84 174.3h21v1.2h-21zM33 183h30v3h-30zM95 183h5v3h-5zM102 183h5v3h-5zM33 190h9.4v7.2h-9.4zM43.7 190h9.4v7.2h-9.4zM54.4 190h9.4v7.2h-9.4zM65.1 190h9.4v7.2h-9.4zM75.8 190h9.4v7.2h-9.4zM86.5 190h9.4v7.2h-9.4zM97.2 190h9.4v7.2h-9.4zM33 198.6h9.4v7.2h-9.4zM43.7 198.6h9.4v7.2h-9.4zM54.4 198.6h9.4v7.2h-9.4zM65.1 198.6h9.4v7.2h-9.4zM75.8 198.6h9.4v7.2h-9.4zM86.5 198.6h9.4v7.2h-9.4zM97.2 198.6h9.4v7.2h-9.4zM33 207.2h9.4v7.2h-9.4zM43.7 207.2h9.4v7.2h-9.4zM54.4 207.2h9.4v7.2h-9.4zM65.1 207.2h9.4v7.2h-9.4zM75.8 207.2h9.4v7.2h-9.4zM86.5 207.2h9.4v7.2h-9.4zM97.2 207.2h9.4v7.2h-9.4zM33 215.8h9.4v7.2h-9.4zM43.7 215.8h9.4v7.2h-9.4zM54.4 215.8h9.4v7.2h-9.4zM65.1 215.8h9.4v7.2h-9.4zM75.8 215.8h9.4v7.2h-9.4zM86.5 215.8h9.4v7.2h-9.4zM97.2 215.8h9.4v7.2h-9.4zM33 224.4h9.4v7.2h-9.4zM43.7 224.4h9.4v7.2h-9.4zM54.4 224.4h9.4v7.2h-9.4zM65.1 224.4h9.4v7.2h-9.4zM75.8 224.4h9.4v7.2h-9.4zM86.5 224.4h9.4v7.2h-9.4zM97.2 224.4h9.4v7.2h-9.4zM33 238h22v2.4h-22zM33 243.6h17v6h-17zM51.9 243.6h17v6h-17zM70.8 243.6h17v6h-17zM89.7 243.6h17v6h-17zM33 251.6h17v6h-17zM51.9 251.6h17v6h-17zM70.8 251.6h17v6h-17zM89.7 251.6h17v6h-17zM28 262.5h84v27h-84zM33 267.5h24v3h-24zM33 272.5h18v1.4h-18zM69 266.9h38v4.4h-38zM69 273.1h38v4.4h-38zM69 279.5h17v4.8h-17z"/><path class="p-out" pathLength="1" d="M28 290v-171a3 3 0 0 1 3 -3h78a3 3 0 0 1 3 3v171z"/></svg>
+                <svg class="fz-obra" viewBox="0 0 140 290"><path class="m-papel" d="M28 290v-171a3 3 0 0 1 3 -3h78a3 3 0 0 1 3 3v171z"/><circle cx="33" cy="120.6" r="1.1" class="m-punto"/><circle cx="37" cy="120.6" r="1.1" class="m-punto"/><circle cx="41" cy="120.6" r="1.1" class="m-punto"/><rect x="52" y="118.8" width="40" height="3.6" rx="1.8" class="m-dia"/><g class="bl" style="--k:4"><rect x="28" y="125" width="84" height="26" class="m-foto"/><path d="M56 151q14 -15 26 -5t30 -9V151H56z" class="m-bruma"/><circle cx="98" cy="132" r="3.4" class="m-sol"/><rect x="33" y="131" width="30" height="3.4" rx="0.8" class="m-crema"/><rect x="33" y="136.4" width="21" height="3.4" rx="0.8" class="m-crema"/><rect x="33" y="143" width="15" height="4.6" rx="1.4" class="m-azul"/></g><g class="bl" style="--k:3"><rect x="33" y="154.5" width="23" height="14" rx="1.4" class="m-arena"/><rect x="33" y="171.1" width="17" height="1.7" rx="0.8" class="m-tinta"/><rect x="33" y="174.3" width="21" height="1.2" rx="0.8" class="m-suave"/><rect x="58.5" y="154.5" width="23" height="14" rx="1.4" class="m-azulc"/><rect x="58.5" y="171.1" width="17" height="1.7" rx="0.8" class="m-tinta"/><rect x="58.5" y="174.3" width="21" height="1.2" rx="0.8" class="m-suave"/><rect x="84" y="154.5" width="23" height="14" rx="1.4" class="m-metal"/><rect x="84" y="171.1" width="17" height="1.7" rx="0.8" class="m-tinta"/><rect x="84" y="174.3" width="21" height="1.2" rx="0.8" class="m-suave"/></g><g class="bl" style="--k:2"><rect x="33" y="183" width="30" height="3" rx="0.8" class="m-tinta"/><rect x="95" y="183" width="5" height="3" rx="0.8" class="m-suave"/><rect x="102" y="183" width="5" height="3" rx="0.8" class="m-suave"/><rect x="33" y="190" width="9.4" height="7.2" rx="1.2" class="m-dia"/><rect x="43.7" y="190" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="54.4" y="190" width="9.4" height="7.2" rx="1.2" class="m-azulc"/><rect x="65.1" y="190" width="9.4" height="7.2" rx="1.2" class="m-dia"/><rect x="75.8" y="190" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="86.5" y="190" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="97.2" y="190" width="9.4" height="7.2" rx="1.2" class="m-dia"/><rect x="33" y="198.6" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="43.7" y="198.6" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="54.4" y="198.6" width="9.4" height="7.2" rx="1.2" class="m-dia"/><rect x="65.1" y="198.6" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="75.8" y="198.6" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="86.5" y="198.6" width="9.4" height="7.2" rx="1.2" class="m-azulc"/><rect x="97.2" y="198.6" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="33" y="207.2" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="43.7" y="207.2" width="9.4" height="7.2" rx="1.2" class="m-dia"/><rect x="54.4" y="207.2" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="65.1" y="207.2" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="75.8" y="207.2" width="9.4" height="7.2" rx="1.2" class="m-azul"/><rect x="86.5" y="207.2" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="97.2" y="207.2" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="33" y="215.8" width="9.4" height="7.2" rx="1.2" class="m-dia"/><rect x="43.7" y="215.8" width="9.4" height="7.2" rx="1.2" class="m-azulc"/><rect x="54.4" y="215.8" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="65.1" y="215.8" width="9.4" height="7.2" rx="1.2" class="m-azulc"/><rect x="75.8" y="215.8" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="86.5" y="215.8" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="97.2" y="215.8" width="9.4" height="7.2" rx="1.2" class="m-dia"/><rect x="33" y="224.4" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="43.7" y="224.4" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="54.4" y="224.4" width="9.4" height="7.2" rx="1.2" class="m-dia"/><rect x="65.1" y="224.4" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="75.8" y="224.4" width="9.4" height="7.2" rx="1.2" class="m-arena"/><rect x="86.5" y="224.4" width="9.4" height="7.2" rx="1.2" class="m-dia"/><rect x="97.2" y="224.4" width="9.4" height="7.2" rx="1.2" class="m-arena"/></g><g class="bl" style="--k:1"><rect x="33" y="238" width="22" height="2.4" rx="0.8" class="m-tinta"/><rect x="33" y="243.6" width="17" height="6" rx="1.6" class="m-dia"/><rect x="51.9" y="243.6" width="17" height="6" rx="1.6" class="m-dia"/><rect x="70.8" y="243.6" width="17" height="6" rx="1.6" class="m-azul"/><rect x="89.7" y="243.6" width="17" height="6" rx="1.6" class="m-dia"/><rect x="33" y="251.6" width="17" height="6" rx="1.6" class="m-dia"/><rect x="51.9" y="251.6" width="17" height="6" rx="1.6" class="m-dia"/><rect x="70.8" y="251.6" width="17" height="6" rx="1.6" class="m-dia"/><rect x="89.7" y="251.6" width="17" height="6" rx="1.6" class="m-dia"/></g><g class="bl" style="--k:0"><rect x="28" y="262.5" width="84" height="27" class="m-noche"/><rect x="33" y="267.5" width="24" height="3" rx="0.8" class="m-crema"/><rect x="33" y="272.5" width="18" height="1.4" rx="0.8" class="m-arena"/><rect x="69" y="266.9" width="38" height="4.4" rx="1" class="m-campo"/><rect x="69" y="273.1" width="38" height="4.4" rx="1" class="m-campo"/><rect x="69" y="279.5" width="17" height="4.8" rx="1.4" class="m-azul"/></g></svg>
+                <span class="fz-cota"><i>Con sistema de reservas</i></span>
+              </span>
+              <span class="plan-tab-text">
+                <span class="plan-tab-name">Reservas</span>
+                <span class="plan-tab-price"><small>desde</small> <b>599&nbsp;€</b> <span>+ 149&nbsp;€/mes</span></span>
+              </span>
+            </button>
+          </div>
+          <div class="plans-ground" data-plans-ground aria-hidden="true"><span class="plans-marker"></span></div>
+        </div>
+
+        <div class="plans-panels" data-plans-panels>
+          <article class="plan-panel" role="tabpanel" id="plan-basica" aria-labelledby="tab-basica" data-plan-panel="basica">
+            <div class="plan-id">
+              <p class="plan-ref">Modalidad 01 / 04</p>
+              <h3 class="plan-name">Web <em>Básica</em></h3>
+              <p class="plan-for">Para negocios que quieren una presencia clara y cuidada en internet.</p>
+            </div>
+            <div class="plan-price">
+              <p class="plan-sub">Pago inicial</p>
+              <p class="plan-amount"><span class="plan-from">desde</span> <span class="plan-num" data-amount>199</span> <span class="plan-cur">€</span></p>
+              <p class="plan-price-note">Una sola vez, por el desarrollo de tu web. IVA&nbsp;incluido.</p>
+            </div>
+            <div class="plan-price plan-price--month">
+              <p class="plan-sub">Cuota mensual</p>
+              <p class="plan-amount"><span class="plan-from">desde</span> <span class="plan-num" data-amount>39</span> <span class="plan-cur">€<small>/mes</small></span></p>
+              <p class="plan-price-note">Cada mes, por el mantenimiento y la gestión. IVA&nbsp;incluido.</p>
+            </div>
+            <div class="plan-features">
+              <h4 class="plan-sub">Qué incluye</h4>
+              <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Hasta 4 secciones</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Diseño profesional adaptado a móviles</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Alojamiento web</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Certificado SSL</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Mantenimiento técnico</li></ul>
+            </div>
+            <div class="plan-actions">
+              <a class="btn btn-primary" href="#solicitud" data-plan="basica" data-tipo="Presupuesto" data-magnetic>Pedir presupuesto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> de Web Básica</span></a>
+              <a class="link-underline" href="#solicitud" data-plan="basica" data-tipo="Información">Solicitar información<span class="sr-only"> sobre Web Básica</span></a>
+            </div>
+          </article>
+          <article class="plan-panel is-active" role="tabpanel" id="plan-profesional" aria-labelledby="tab-profesional" data-plan-panel="profesional">
+            <div class="plan-id">
+              <p class="plan-ref">Modalidad 02 / 04</p>
+              <h3 class="plan-name">Web <em>Profesional</em></h3>
+              <p class="plan-for">Para empresas que quieren explicar bien sus servicios y recibir consultas.</p>
+            </div>
+            <div class="plan-price">
+              <p class="plan-sub">Pago inicial</p>
+              <p class="plan-amount"><span class="plan-from">desde</span> <span class="plan-num" data-amount>399</span> <span class="plan-cur">€</span></p>
+              <p class="plan-price-note">Una sola vez, por el desarrollo de tu web. IVA&nbsp;incluido.</p>
+            </div>
+            <div class="plan-price plan-price--month">
+              <p class="plan-sub">Cuota mensual</p>
+              <p class="plan-amount"><span class="plan-from">desde</span> <span class="plan-num" data-amount>79</span> <span class="plan-cur">€<small>/mes</small></span></p>
+              <p class="plan-price-note">Cada mes, por el mantenimiento y la gestión. IVA&nbsp;incluido.</p>
+            </div>
+            <div class="plan-features">
+              <h4 class="plan-sub">Qué incluye</h4>
+              <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Hasta 7 secciones</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Diseño personalizado</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Alojamiento web</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Gestión del dominio</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Certificado SSL</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Mantenimiento técnico</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Pequeñas modificaciones de contenido</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Integración de WhatsApp y redes sociales</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Formulario de contacto</li></ul>
+            </div>
+            <div class="plan-actions">
+              <a class="btn btn-primary" href="#solicitud" data-plan="profesional" data-tipo="Presupuesto" data-magnetic>Pedir presupuesto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> de Web Profesional</span></a>
+              <a class="link-underline" href="#solicitud" data-plan="profesional" data-tipo="Información">Solicitar información<span class="sr-only"> sobre Web Profesional</span></a>
+            </div>
+          </article>
+          <article class="plan-panel" role="tabpanel" id="plan-premium" aria-labelledby="tab-premium" data-plan-panel="premium">
+            <div class="plan-id">
+              <p class="plan-ref">Modalidad 03 / 04</p>
+              <h3 class="plan-name">Web <em>Premium</em></h3>
+              <p class="plan-for">Para marcas que quieren destacar con una web animada e interactiva.</p>
+            </div>
+            <div class="plan-price">
+              <p class="plan-sub">Pago inicial</p>
+              <p class="plan-amount"><span class="plan-from">desde</span> <span class="plan-num" data-amount>699</span> <span class="plan-cur">€</span></p>
+              <p class="plan-price-note">Una sola vez, por el desarrollo de tu web. IVA&nbsp;incluido.</p>
+            </div>
+            <div class="plan-price plan-price--month">
+              <p class="plan-sub">Cuota mensual</p>
+              <p class="plan-amount"><span class="plan-from">desde</span> <span class="plan-num" data-amount>129</span> <span class="plan-cur">€<small>/mes</small></span></p>
+              <p class="plan-price-note">Cada mes, por el mantenimiento y la gestión. IVA&nbsp;incluido.</p>
+            </div>
+            <div class="plan-features">
+              <h4 class="plan-sub">Qué incluye</h4>
+              <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Hasta 10 secciones</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Diseño completamente personalizado</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Animaciones avanzadas y experiencias interactivas</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Alojamiento web</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Gestión del dominio</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Certificado SSL</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Mantenimiento prioritario</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Actualizaciones de contenido</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Formularios personalizados</li></ul>
+            </div>
+            <div class="plan-actions">
+              <a class="btn btn-primary" href="#solicitud" data-plan="premium" data-tipo="Presupuesto" data-magnetic>Pedir presupuesto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> de Web Premium</span></a>
+              <a class="link-underline" href="#solicitud" data-plan="premium" data-tipo="Información">Solicitar información<span class="sr-only"> sobre Web Premium</span></a>
+            </div>
+          </article>
+          <article class="plan-panel" role="tabpanel" id="plan-reservas" aria-labelledby="tab-reservas" data-plan-panel="reservas">
+            <div class="plan-id">
+              <p class="plan-ref">Modalidad 04 / 04</p>
+              <h3 class="plan-name">Web con <em>Reservas</em></h3>
+              <p class="plan-for">Para negocios que trabajan con cita, mesa o turno.</p>
+            </div>
+            <div class="plan-price">
+              <p class="plan-sub">Pago inicial</p>
+              <p class="plan-amount"><span class="plan-from">desde</span> <span class="plan-num" data-amount>599</span> <span class="plan-cur">€</span></p>
+              <p class="plan-price-note">Una sola vez, por el desarrollo de tu web. IVA&nbsp;incluido.</p>
+            </div>
+            <div class="plan-price plan-price--month">
+              <p class="plan-sub">Cuota mensual</p>
+              <p class="plan-amount"><span class="plan-from">desde</span> <span class="plan-num" data-amount>149</span> <span class="plan-cur">€<small>/mes</small></span></p>
+              <p class="plan-price-note">Cada mes, por el mantenimiento y la gestión. IVA&nbsp;incluido.</p>
+            </div>
+            <div class="plan-features">
+              <h4 class="plan-sub">Qué incluye</h4>
+              <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Diseño personalizado</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Integración de un sistema de reservas</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Presentación de servicios</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Gestión técnica del alojamiento</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Certificado SSL</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Mantenimiento técnico</li></ul>
+            </div>
+            <div class="plan-actions">
+              <a class="btn btn-primary" href="#solicitud" data-plan="reservas" data-tipo="Presupuesto" data-magnetic>Pedir presupuesto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> de Web con Reservas</span></a>
+              <a class="link-underline" href="#solicitud" data-plan="reservas" data-tipo="Información">Solicitar información<span class="sr-only"> sobre Web con Reservas</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="plans-foot">
+          <p class="plans-legend"><b>Cómo leer las maquetas.</b> En Básica, Profesional y Premium, cada bloque es una sección de tu web.</p>
+          <p><b>Precios orientativos, con IVA incluido.</b> El presupuesto definitivo depende de las necesidades de cada empresa. Las licencias externas, los costes de terceros y los límites del mantenimiento se especifican en cada presupuesto.</p>
+          <p class="plans-custom"><a class="link-underline" href="#presupuesto">¿Ninguna encaja? Te lo presupuestamos a medida</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRESUPUESTO A MEDIDA ===================== -->
+    <section class="budget section" id="presupuesto" aria-labelledby="presupuesto-title">
+      <div class="container budget-grid">
+        <div class="budget-copy">
+          <p class="eyebrow reveal"><span class="eyebrow-num">05</span>A medida</p>
+          <h2 class="section-title" id="presupuesto-title" data-split>¿Tu proyecto pide más? <em>Lo hacemos a tu medida.</em></h2>
+          <p class="section-lead reveal">Si necesitas funcionalidades especiales o tu proyecto es más complejo, estudiamos tu caso y te preparamos un presupuesto personalizado, por escrito y sin compromiso.</p>
+          <h3 class="budget-sub reveal">Qué encontrarás en tu presupuesto</h3>
+          <ul class="budget-factors">
+            <li class="reveal" style="--d:0"><span aria-hidden="true">01</span>El alcance de tu web y sus funcionalidades</li>
+            <li class="reveal" style="--d:1"><span aria-hidden="true">02</span>El pago inicial y la cuota mensual definitivos</li>
+            <li class="reveal" style="--d:2"><span aria-hidden="true">03</span>Las licencias externas y los costes de terceros</li>
+            <li class="reveal" style="--d:3"><span aria-hidden="true">04</span>Los límites del mantenimiento</li>
+          </ul>
+          <div class="budget-actions reveal">
+            <a class="btn btn-primary" href="#solicitud" data-plan="a-medida" data-tipo="Presupuesto" data-magnetic>Solicitar presupuesto personalizado <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="link-underline" href="#tarifas">Volver a las tarifas</a>
+          </div>
+        </div>
+
+        <div class="budget-visual" data-sheet-wrap aria-hidden="true">
+          <div class="sheet" data-sheet>
+            <div class="sheet-head">
+              <span class="brand-mono"><span>L</span><span>S</span></span>
+              <div>
+                <p class="sheet-kicker">Propuesta personalizada</p>
+                <p class="sheet-for">Para: <b>tu empresa</b></p>
+              </div>
+              <p class="sheet-ref">N.º 001</p>
+            </div>
+            <ol class="sheet-lines">
+              <li data-sheet-line><svg class="icon" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Alcance de tu web</span><i>Apdo. 1</i></li>
+              <li data-sheet-line><svg class="icon" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Diseño y funcionalidades</span><i>Apdo. 2</i></li>
+              <li data-sheet-line><svg class="icon" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Pago inicial</span><i>Apdo. 3</i></li>
+              <li data-sheet-line><svg class="icon" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Cuota mensual</span><i>Apdo. 4</i></li>
+              <li data-sheet-line><svg class="icon" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Licencias y costes de terceros</span><i>Apdo. 5</i></li>
+              <li data-sheet-line><svg class="icon" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Límites del mantenimiento</span><i>Apdo. 6</i></li>
+            </ol>
+            <div class="sheet-total" data-sheet-total>
+              <span>Presupuesto</span>
+              <em>a tu medida</em>
+            </div>
+            <div class="sheet-foot">
+              <svg class="sheet-sign" viewBox="0 0 220 70" data-sheet-sign><path d="M10 52c14-4 22-22 24-36 1-8-6-8-8 2-3 16-1 32 8 32 9 0 15-14 19-22 1 10 7 15 14 10 5-4 5-12 0-12s-7 10 1 14c9 4 17-8 21-15 1 8 3 14 9 12 6-2 9-11 13-16-1 9 3 14 9 10 5-3 7-10 10-14 3 5 1 13 7 13 6 0 10-9 14-14M150 20c5 7 10 9 22 7"/></svg>
+              <span class="sheet-stamp" data-sheet-stamp>Sin compromiso</span>
+            </div>
+          </div>
+          <div class="cota cota--sheet" aria-hidden="true">
+            <span class="cota-tick"></span><span class="cota-line cota-line--l"></span><span class="cota-label">A tu medida</span><span class="cota-line cota-line--r"></span><span class="cota-tick"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ESTUDIO ===================== -->
+    <section class="studio" id="estudio" aria-labelledby="estudio-title">
+      <div class="studio-strip" aria-hidden="true"><p data-strip>Lovert <em>Studio</em> · Diseño · <em>Desarrollo</em> · Mantenimiento · Lovert <em>Studio</em> · Diseño · <em>Desarrollo</em> · Mantenimiento ·</p></div>
+      <div class="salida" data-salida>
+        <div class="salida-stage" data-salida-stage>
+          <div class="escena" data-escena aria-hidden="true">
+            <picture class="capa capa-pared" data-z="1.9"><source media="(orientation: portrait)" srcset="assets/img/escena/pared-m.webp" width="1080" height="1280" /><img src="assets/img/escena/pared.webp" alt="" width="2048" height="887" loading="lazy" decoding="async" /></picture>
+            <div class="capa capa-rayo" data-z="1.88"><img src="assets/img/escena/ventana.webp" alt="" width="900" height="620" loading="lazy" decoding="async" /></div>
+            <picture class="capa capa-mesa" data-z="1"><source media="(orientation: portrait)" srcset="assets/img/escena/mesa-m.webp" width="1536" height="158" /><img src="assets/img/escena/mesa.webp" alt="" width="2560" height="263" loading="lazy" decoding="async" /></picture>
+            <div class="capa capa-halo" data-z="1.04"></div>
+            <picture class="capa capa-portatil" data-z="1"><source media="(orientation: portrait)" srcset="assets/img/escena/portatil-m.webp" width="1200" height="767" /><img src="assets/img/escena/portatil.webp" alt="" width="1720" height="1100" loading="lazy" decoding="async" /></picture>
+            <div class="pantalla pantalla--lisa" data-pantalla><div class="brillo"></div></div>
+            <img class="capa capa-telefono" data-z="0.9" src="assets/img/escena/telefono.webp" alt="" width="558" height="942" loading="lazy" decoding="async" />
+            <img class="capa capa-taza" data-z="0.78" src="assets/img/escena/taza.webp" alt="" width="356" height="290" loading="lazy" decoding="async" />
+            <img class="capa capa-libros" data-z="0.72" src="assets/img/escena/libros.webp" alt="" width="720" height="270" loading="lazy" decoding="async" />
+            <div class="luz luz-manana" data-luz="manana"></div>
+            <div class="luz luz-tarde" data-luz="tarde"></div>
+            <div class="luz luz-noche" data-luz="noche"></div>
+          </div>
+          <header class="studio-rotulo" data-rotulo>
+            <p class="eyebrow"><span class="eyebrow-num">06</span>Estudio</p>
+            <h2 class="section-title" id="estudio-title">Pensado para <em>tu cliente.</em></h2>
+          </header>
+          <div class="container studio-cuadros">
+            <div class="cuadro" data-cuadro>
+              <p>Somos Lovert Studio, un estudio de diseño, desarrollo y mantenimiento web para empresas y negocios.</p>
+              <p>Empezamos cada proyecto con una pregunta sencilla: ¿qué busca tu cliente cuando entra en tu web? La respuesta decide qué contar primero, qué mostrar y cómo facilitar el contacto.</p>
+            </div>
+            <ul class="principles">
+              <li class="cuadro" data-cuadro><span class="hora" aria-hidden="true">09:00</span><h3>Claridad</h3><p>Cada página tiene un objetivo y un siguiente paso evidente.</p></li>
+              <li class="cuadro" data-cuadro><span class="hora" aria-hidden="true">18:30</span><h3>Oficio</h3><p>Diseño y código cuidados al detalle, con atención a la velocidad y la accesibilidad.</p></li>
+              <li class="cuadro" data-cuadro><span class="hora" aria-hidden="true">21:45</span><h3>Continuidad</h3><p>Una web no termina al publicarla: la mantenemos al día contigo.</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PREGUNTAS ===================== -->
+    <section class="faq section" id="preguntas" aria-labelledby="preguntas-title">
+      <div class="container faq-grid">
+        <header class="faq-head">
+          <p class="eyebrow reveal"><span class="eyebrow-num">07</span>Preguntas</p>
+          <h2 class="section-title" id="preguntas-title" data-split>Preguntas <em>frecuentes</em></h2>
+          <p class="section-lead reveal">¿No encuentras la tuya? <a class="link-underline" href="#contacto">Escríbenos</a>.</p>
+        </header>
+        <div class="faq-list" data-faq>
+          <details class="faq-item" name="faq" open>
+            <summary><span>¿Qué necesito para empezar?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Solo cuéntanos qué hace tu empresa, a quién se dirige y qué te gustaría conseguir con la web. Si ya tienes logotipo, textos o imágenes, partimos de ellos.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary><span>¿Cómo se paga la web?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>En dos partes: un pago inicial por el desarrollo y una cuota mensual por el mantenimiento y la gestión. Los importes de partida de cada modalidad, con el IVA incluido, están en <a class="link-underline" href="#tarifas">Tarifas</a>.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary><span>¿Por qué los precios empiezan por «desde»?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Porque son orientativos. El importe definitivo depende de lo que necesite tu empresa: secciones, contenidos y funcionalidades. Lo tendrás por escrito en tu presupuesto antes de empezar.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary><span>¿Qué modalidad me conviene?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Si quieres presentar tu negocio, elige entre Básica, Profesional y Premium según el número de secciones y el nivel de diseño. Si trabajas con cita, la Web con Reservas. Y si ninguna encaja, te preparamos un presupuesto a medida.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary><span>¿Qué cubre la cuota mensual?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>El mantenimiento y la gestión de tu web, con lo que detalla cada modalidad. Los límites, como cuántos cambios de contenido entran al mes, quedan especificados en tu presupuesto.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary><span>¿Puede haber costes aparte?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Sí, si tu web necesita licencias externas o servicios de terceros, como la herramienta de reservas. Te los detallamos en el presupuesto antes de empezar.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary><span>¿Cuánto tardará mi web?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Depende del alcance y del contenido disponible. Junto con el presupuesto te proponemos un calendario por escrito, antes de empezar.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary><span>¿Podéis mejorar la web que ya tengo?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Sí. Indica la dirección en tu consulta y la analizamos: qué conviene conservar, qué mejorar y si compensa rediseñarla o empezar de cero.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary><span>¿Se verá bien en el móvil?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Sí. Diseñamos pensando primero en el móvil y probamos cada página en distintos tamaños de pantalla antes de publicarla.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="contact section section-dark" id="contacto" aria-labelledby="contacto-title" data-contacto>
+      <div class="contact-luz" data-contact-luz aria-hidden="true"></div>
+      <div class="container contact-grid">
+        <div class="contact-intro">
+          <p class="eyebrow reveal"><span class="eyebrow-num">08</span>Contacto</p>
+          <h2 class="section-title" id="contacto-title" data-split>Pide tu <em>presupuesto.</em></h2>
+          <p class="reveal">Elige la modalidad que te interesa y cuéntanos qué hace tu negocio. Estudiaremos tu caso y te responderemos personalmente con los siguientes pasos.</p>
+          <ul class="contact-points reveal">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Primera conversación sin compromiso</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Estudio de tu empresa y de tu web actual</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Presupuesto definitivo, por escrito y detallado</li>
+          </ul>
+          <p class="contact-mail-wrap reveal">
+            <span>O escríbenos directamente</span>
+            <a class="contact-mail" href="mailto:romeramarco@gmail.com" data-email-link>romeramarco@gmail.com</a>
+          </p>
+        </div>
+
+        <div class="contact-panel" id="solicitud">
+          <form class="contact-form" data-contact-form novalidate>
+            <fieldset class="field chips plan-field">
+              <legend>¿Qué modalidad te interesa?</legend>
+              <div class="chip-list">
+                <label class="chip"><input type="radio" name="modalidad" value="Web Básica" data-key="basica" data-setup="199" data-month="39" /><span>Web Básica</span></label>
+                <label class="chip"><input type="radio" name="modalidad" value="Web Profesional" data-key="profesional" data-setup="399" data-month="79" /><span>Web Profesional</span></label>
+                <label class="chip"><input type="radio" name="modalidad" value="Web Premium" data-key="premium" data-setup="699" data-month="129" /><span>Web Premium</span></label>
+                <label class="chip"><input type="radio" name="modalidad" value="Web con Reservas" data-key="reservas" data-setup="599" data-month="149" /><span>Web con Reservas</span></label>
+                <label class="chip"><input type="radio" name="modalidad" value="Presupuesto a medida" data-key="a-medida" /><span>A medida</span></label>
+                <label class="chip"><input type="radio" name="modalidad" value="Aún no lo sé" data-key="" checked /><span>Aún no lo sé</span></label>
+              </div>
+              <div class="plan-pick" data-plan-pick role="status" aria-live="polite" hidden>
+                <span class="plan-pick-fz" data-plan-pick-fz aria-hidden="true"></span>
+                <p class="plan-pick-text"><b data-plan-pick-name></b><span data-plan-pick-price></span></p>
+                <a class="link-underline" href="#tarifas" data-plan-pick-link>Ver qué incluye</a>
+              </div>
+            </fieldset>
+
+            <fieldset class="field chips">
+              <legend>¿Qué prefieres recibir?</legend>
+              <div class="chip-list">
+                <label class="chip"><input type="radio" name="tipo" value="Presupuesto" checked /><span>Un presupuesto</span></label>
+                <label class="chip"><input type="radio" name="tipo" value="Información" /><span>Más información</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="90" required aria-describedby="e-nombre" />
+                <p class="field-error" id="e-nombre"></p>
+              </div>
+              <div class="field">
+                <label for="f-empresa">Empresa</label>
+                <input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-email">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required aria-describedby="e-email" />
+                <p class="field-error" id="e-email"></p>
+              </div>
+              <div class="field">
+                <label for="f-telefono">Teléfono</label>
+                <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="e-telefono" />
+                <p class="field-error" id="e-telefono"></p>
+              </div>
+            </div>
+
+            <fieldset class="field chips">
+              <legend>¿Qué necesitas? <span class="opt">(opcional)</span></legend>
+              <div class="chip-list">
+                <label class="chip"><input type="checkbox" name="servicios" value="Diseño web" /><span>Diseño web</span></label>
+                <label class="chip"><input type="checkbox" name="servicios" value="Desarrollo web" /><span>Desarrollo web</span></label>
+                <label class="chip"><input type="checkbox" name="servicios" value="Mantenimiento" /><span>Mantenimiento</span></label>
+                <label class="chip"><input type="checkbox" name="servicios" value="Alojamiento" /><span>Alojamiento</span></label>
+                <label class="chip"><input type="checkbox" name="servicios" value="Rediseño de mi web" /><span>Rediseño de mi web</span></label>
+                <label class="chip"><input type="checkbox" name="servicios" value="Otro" /><span>Otro</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-plazo">¿Para cuándo la necesitas?</label>
+                <div class="select-wrap">
+                  <select id="f-plazo" name="plazo">
+                    <option>Sin fecha definida</option>
+                    <option>Lo antes posible</option>
+                    <option>En 1 o 2 meses</option>
+                    <option>En 3 meses o más</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-web">Web actual <span class="opt">(si tienes)</span></label>
+                <input id="f-web" name="web" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="tuempresa.com" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-mensaje">Cuéntanos tu empresa y tu proyecto <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="f-mensaje" name="mensaje" rows="5" maxlength="2000" required aria-describedby="e-mensaje c-mensaje"></textarea>
+              <div class="field-foot">
+                <p class="field-error" id="e-mensaje"></p>
+                <p class="field-count" id="c-mensaje"><span data-count>0</span> / 2000</p>
+              </div>
+            </div>
+
+            <div class="field field-check">
+              <input id="f-privacidad" name="privacidad" type="checkbox" required aria-describedby="e-privacidad" />
+              <label for="f-privacidad">He leído y acepto la <a href="legal.html#privacidad">política de privacidad</a>. <span class="req" aria-hidden="true">*</span></label>
+              <p class="field-error" id="e-privacidad"></p>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" data-magnetic>Preparar solicitud <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <p class="form-note">Prepararemos la solicitud para que la envíes desde tu correo. Los campos con * son obligatorios.</p>
+            </div>
+            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+          </form>
+
+          <div class="form-success" data-form-success hidden tabindex="-1">
+            <p class="eyebrow"><span class="eyebrow-num"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Solicitud preparada</p>
+            <h3>Tu solicitud está lista.</h3>
+            <p>Ábrelo en tu aplicación de correo para revisarlo y enviarlo, o cópialo y escríbenos a <a href="mailto:romeramarco@gmail.com" data-email-link>romeramarco@gmail.com</a>.</p>
+            <pre class="form-summary" data-summary></pre>
+            <div class="form-success-actions">
+              <a class="btn btn-primary" href="mailto:romeramarco@gmail.com" data-mailto>Abrir en mi correo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="btn btn-outline" type="button" data-copy>Copiar mensaje</button>
+              <button class="link-underline" type="button" data-reset>Escribir otra solicitud</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="site-footer">
+    <div class="pie-luz" aria-hidden="true"><img src="assets/img/escena/ventana.webp" alt="" width="900" height="620" loading="lazy" decoding="async" /></div>
+    <div class="container">
+      <div class="footer-cta">
+        <p class="footer-kicker">¿Empezamos<span data-mi-saludo></span>?</p>
+        <a class="footer-big" href="#contacto" aria-label="Hablemos de tu web"><span class="footer-big-text" data-roll aria-hidden="true">Hablemos de <em>tu web</em></span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio" aria-label="Lovert Studio, volver al inicio">
+            <span class="brand-mono" aria-hidden="true"><span>L</span><span>S</span></span>
+            <span class="brand-name">Lovert Studio</span>
+          </a>
+          <p>Diseño, desarrollo y mantenimiento de páginas web para empresas y negocios.</p>
+        </div>
+        <nav class="footer-col" aria-label="Secciones">
+          <h2>Secciones</h2>
+          <ul>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#tarifas">Tarifas</a></li>
+            <li><a href="#presupuesto">A medida</a></li>
+            <li><a href="#preguntas">Preguntas</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col">
+          <h2>Contacto</h2>
+          <ul>
+            <li><a href="mailto:romeramarco@gmail.com" data-email-link>romeramarco@gmail.com</a></li>
+            <li><a href="#contacto">Pedir presupuesto</a></li>
+          </ul>
+        </div>
+        <nav class="footer-col" aria-label="Legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="legal.html#aviso-legal">Aviso legal</a></li>
+            <li><a href="legal.html#privacidad">Privacidad</a></li>
+            <li><a href="legal.html#cookies">Cookies</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Lovert Studio</p>
+        <a class="to-top" href="#inicio">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Visor de proyectos -->
+  <dialog class="lightbox" data-lightbox aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <figure class="lightbox-figure" data-lightbox-figure>
+        <img data-lightbox-img src="assets/img/concepto-casa-olmara.webp" alt="" width="1160" height="725" />
+      </figure>
+      <div class="lightbox-info">
+        <p class="lightbox-count"><span data-lightbox-index>01</span> / <span data-lightbox-total>05</span></p>
+        <p class="lightbox-sector" data-lightbox-sector></p>
+        <h3 class="lightbox-title" id="lightbox-title" data-lightbox-title></h3>
+        <p class="lightbox-text" data-lightbox-text></p>
+        <p class="lightbox-note">Concepto de diseño para una marca ficticia.</p>
+        <div class="lightbox-nav">
+          <button class="round-btn" type="button" data-lightbox-prev aria-label="Concepto anterior"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button class="round-btn" type="button" data-lightbox-next aria-label="Concepto siguiente"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <button class="round-btn lightbox-close" type="button" data-lightbox-close aria-label="Cerrar visor"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </dialog>
+
+  <div class="view-cursor" data-view-cursor aria-hidden="true">Ver</div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>
