@@ -722,9 +722,37 @@
       ints.forEach(function (i) {
         i.x = i.el.offsetLeft + i.el.offsetWidth / 2 - rest.w * k / 2;
         i.y = i.el.offsetTop + i.el.offsetHeight / 2 - rest.h * k / 2;
+        i.w = i.el.offsetWidth; i.h = i.el.offsetHeight;
+        i.to = null;
       });
+      if (ints.length === 4 && cam.h > cam.w * 1.1) stack();
       return cam;
     };
+
+    // En vertical, una pantalla apaisada se sale por los lados antes de llenar el móvil. La web de dentro
+    // se adapta por el camino: título y ventanas acaban en columna, enteros y del ancho del teléfono.
+    function stack() {
+      var bar = ints[0], title = ints[1], a = ints[2], b = ints[3];
+      var probe = doc.createElement("i");
+      probe.style.cssText = "position:absolute;visibility:hidden;height:100vh;height:100svh";
+      stage.appendChild(probe);
+      var seen = Math.min(cam.h, probe.offsetHeight || cam.h);
+      stage.removeChild(probe);
+      var header = $(".header-inner");
+      var top = (header ? header.offsetHeight : 64) + 6;
+      var room = seen - 14 - top;
+      var part = 0.84, ratio = part * title.h / title.w, gap = 0.055, one = a.h / a.w, two = b.h / b.w;
+      var total = ratio + one + two + gap * 2;
+      var W = Math.min(cam.w * 0.88, room / total);
+      var y = top + (room - W * total) / 2 + (cam.h - seen) * 0.4 - cam.h / 2;
+      function to(i, x, cy, w) { i.to = { x: x * quality, y: cy * quality, s: w * quality / i.w }; }
+      to(bar, 0, y, W);
+      to(title, -W * (1 - part) / 2, y + W * ratio / 2, W * part);
+      y += W * (ratio + gap);
+      to(a, 0, y + W * one / 2, W);
+      y += W * (one + gap);
+      to(b, 0, y + W * two / 2, W);
+    }
 
     // Dónde queda el centro de la pantalla y cuánto ha crecido con la cámara en e (0 reposo · 1 dentro)
     cam.screenAt = function (e) {
@@ -736,9 +764,11 @@
       var c = 1 - Math.pow(cam.S, -e);
       var a = 1 - (1 - e) * Math.pow(cam.S, -e);
       var ox = a * rest.x + cam.mx * (1 - e), oy = a * rest.y + cam.my * (1 - e);
+      // Con la pantalla llena, lo que queda detrás no se pinta
+      var full = e >= 1 && z > 0.04;
       layers.forEach(function (l) {
         var k = l.d - c;
-        if (k < 0.09) { put(l.el, null, 0); return; }
+        if (k < 0.09 || full) { put(l.el, null, 0); return; }
         var x = (l.x * l.d - ox) / k, y = (l.y * l.d - oy) / k, s = l.d / k;
         // Fuera del encuadre no se pinta
         var out = x > cam.w * 0.5 || x + l.w * s < cam.w * -0.5 || y > cam.h * 0.5 || y + l.h * s < cam.h * -0.5;
@@ -746,11 +776,18 @@
       });
       var at = cam.screenAt(e);
       put(screen, moveTo(at.x + (cam.w - rest.w * at.g) / 2, at.y + (cam.h - rest.h * at.g) / 2, at.g / (cam.S * quality)), 1);
-      ints.forEach(function (i) {
+      // m avanza como se estrecha lo que se ve de la pantalla: las ventanas nunca tocan el borde.
+      // Primero se escalonan en vertical y después se centran, así no se pisan
+      var m = c / (1 - 1 / cam.S), m1 = smooth(between(m, 0, 0.44)), m2 = smooth(between(m, 0.26, 0.88));
+      ints.forEach(function (i, n) {
         var k = i.d - z;
         if (k < 0.2) { put(i.el, null, 0); return; }
-        var f = i.d / k;
-        put(i.el, moveTo(i.x * (f - 1), i.y * (f - 1), f), between(k, 0.2, 0.42));
+        var f = i.d / k, x = i.x, y = i.y, s = 1, o = between(k, 0.2, 0.42);
+        if (i.to) {
+          x += (i.to.x - x) * m2; y += (i.to.y - y) * m1; s += (i.to.s - 1) * (n ? m1 : m);
+          if (!n) o *= 1 - between(m, 0.08, 0.34);
+        }
+        put(i.el, moveTo(x * f - i.x, y * f - i.y, s * f), o);
       });
     };
     return cam;
@@ -768,7 +805,7 @@
 
   // Motor táctil: recorre la escena una vez y la guarda como @keyframes ligados al scroll
   function bake(wrap, name, frame) {
-    var STEPS = 56;
+    var STEPS = 100;
     var tracks = [];
     function add(el, transform, opacity) {
       var t = null;
@@ -809,7 +846,7 @@
     var width = window.innerWidth;
     var far = new IntersectionObserver(function (entries) {
       wrap.classList.toggle("is-lejos", !entries[entries.length - 1].isIntersecting);
-    }, { rootMargin: "60% 0px" });
+    }, { rootMargin: "150% 0px" });
     far.observe(wrap);
 
     if (touch && window.CSS && CSS.supports("animation-timeline: view()")) {
@@ -837,7 +874,7 @@
     function tick(_time, delta) {
       if (!active) return;
       goal = clamp01((window.scrollY - top) / travel);
-      now = now < 0 ? goal : now + (goal - now) * (1 - Math.exp(-Math.min(delta || 16, 60) / 85));
+      now = now < 0 ? goal : now + (goal - now) * (1 - Math.exp(-Math.min(delta || 16, 60) / (touch ? 40 : 85)));
       if (Math.abs(goal - now) < 0.00012) now = goal;
       var key = now.toFixed(5) + "|" + cam.mx.toFixed(1) + "|" + cam.my.toFixed(1);
       if (key === last) return;
@@ -896,14 +933,16 @@
     if (touch) words.forEach(function (w) { w.style.display = "inline-block"; });
 
     function frame(p, put) {
+      var tall = cam.h > cam.w * 1.1;
       var e = approach(between(p, 0, 0.42));
-      var t = between(p, 0.37, 0.72);
+      // En móvil y tableta no se avanza por dentro hasta que la pantalla ocupa todo el encuadre
+      var t = between(p, tall || touch ? 0.43 : 0.37, 0.72);
       var z = 3.05 * (0.5 * t + 0.5 * t * t);
       cam.frame(e, z, put);
-      put(veil, "none", 0.62 * smooth(e));
+      put(veil, "none", e >= 1 && z > 0.04 ? 0 : 0.62 * smooth(e));
       put(shine, "none", 1 - e);
       // El instante de cruzar el cristal: los subpíxeles crecen y desaparecen
-      put(pixels, "scale(" + (1 + 2.2 * between(p, 0.34, 0.5)).toFixed(4) + ")", 0.5 * smooth(between(p, 0.33, 0.4)) * (1 - smooth(between(p, 0.4, 0.49))));
+      put(pixels, "scale(" + (1 + 2.2 * between(p, 0.34, 0.5)).toFixed(4) + ")", (tall || touch ? 0.24 : 0.5) * smooth(between(p, 0.33, 0.4)) * (1 - smooth(between(p, 0.4, 0.49))));
       tunnel.forEach(function (w) {
         var k = w.d - z;
         if (k < 0.22) { put(w.el, null, 0); return; }
@@ -922,6 +961,12 @@
     }
     look(stage, cam);
     drive(wrap, "portal", cam, frame);
+    // Las webs del recorrido se descodifican con la página en calma, no en mitad del scroll
+    window.addEventListener("load", function () {
+      $$(".vent img", stage).reduce(function (queue, img) {
+        return queue.then(function () { return img.decode ? img.decode().catch(function () {}) : null; });
+      }, Promise.resolve());
+    });
 
     // Los botones de la portada no se pueden pulsar cuando ya no se ven, pero sí alcanzar con el teclado
     var mark = doc.createElement("i");
@@ -1027,8 +1072,8 @@
     if (!("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { e.target.classList.toggle("fuera", !e.isIntersecting); });
-    }, { rootMargin: "10% 0px" });
-    $$(".pie-luz, .escena").forEach(function (el) { io.observe(el); });
+    }, { rootMargin: touch ? "40% 0px" : "10% 0px" });
+    $$(".pie-luz, .escena, .taller-escena").forEach(function (el) { io.observe(el); });
   }
 
   /* ---------- Preguntas: el titular engorda bajo el cursor (tipografía variable) ---------- */

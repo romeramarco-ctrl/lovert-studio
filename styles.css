@@ -1679,6 +1679,14 @@ html:not(.js) .plan-panel + .plan-panel { border-top: 1.5px solid var(--line-str
   .cuadro > p { font-size: 1rem; }
 }
 
+/* Cabecera del móvil, en vertical y en horizontal: logotipo más contenido */
+@media (max-width: 700px), (orientation: landscape) and (max-height: 520px) {
+  .site-header .brand { gap: 9px; }
+  .site-header .brand-mono { width: 26px; height: 31px; }
+  .site-header .brand-mono span:first-child { font-size: 29px; }
+  .site-header .brand-mono span:last-child { left: 10px; top: 10px; font-size: 23px; }
+  .site-header .brand-name { font-size: 1.45rem; }
+}
 @media (max-width: 700px) {
   body { font-size: 1.09rem; }
   .btn { padding-inline: 1.15em; }
@@ -1737,7 +1745,7 @@ html:not(.js) .plan-panel + .plan-panel { border-top: 1.5px solid var(--line-str
   .lightbox-figure img { max-height: 46dvh; }
 }
 @media (max-width: 380px) {
-  .brand-name { font-size: 1.3rem; }
+  .brand-name, .site-header .brand-name { font-size: 1.3rem; }
   .plan-tab-price { font-size: 0.78rem; letter-spacing: -0.04em; }
   .hero-actions .btn { padding-inline: 0.95em; font-size: 1.02rem; }
 }
@@ -1765,6 +1773,7 @@ html:not(.js) .plan-panel + .plan-panel { border-top: 1.5px solid var(--line-str
 }
 .bajo .hero-scroll { display: none; }
 .touch .tunel .vent, .touch .vent { will-change: transform; }
+.touch .taller-escena:not(.fuera) .nav-ventana, .touch .taller-escena:not(.fuera) .movil, .touch .taller-escena:not(.fuera) .codigo { will-change: transform, opacity; }
 .touch .split-w { clip-path: none; }
 .touch .marquee-track { animation-duration: 30s; will-change: transform; }
 .touch .marquee.is-off .marquee-track { animation-play-state: paused; }
