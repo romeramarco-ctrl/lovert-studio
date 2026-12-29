@@ -699,15 +699,28 @@
 
   function Camera(stage, quality) {
     var cam = { w: 0, h: 0, mx: 0, my: 0, S: 1 };
-    var layers = $$(".capa[data-z]", stage).map(function (el) { return { el: el, d: parseFloat(el.getAttribute("data-z")) }; });
     var screen = $("[data-pantalla]", stage);
+    // En móvil y tableta, mesa, portátil y pantalla son UNA pieza con una sola transformación. Safari mueve
+    // las animaciones de scroll en otro hilo: dos piezas hermanas pueden ir un instante a destiempo, y
+    // entonces la pantalla se sale del marco. Dentro de la pieza nada se mueve por su cuenta.
+    var rig = null, parts = [];
+    if (touch) {
+      rig = doc.createElement("div");
+      rig.className = "pieza";
+      parts = [$(".capa-mesa", stage), $(".capa-halo", stage), $(".capa-portatil", stage), screen];
+      stage.insertBefore(rig, parts[0]);
+      parts.forEach(function (el) { rig.appendChild(el); });
+    }
+    var layers = $$(".capa[data-z]", stage).filter(function (el) { return parts.indexOf(el) < 0; })
+      .map(function (el) { return { el: el, d: parseFloat(el.getAttribute("data-z")) }; });
     var ints = $$("[data-int]", screen).map(function (el) { return { el: el, d: parseFloat(el.getAttribute("data-int")) }; });
-    var rest = {};
+    var rest = {}, aim = {};
 
     // Mide las capas en reposo y prepara la pantalla a su tamaño final, para que llegue nítida
     cam.measure = function () {
       layers.forEach(function (l) { l.el.style.transform = "none"; });
       screen.removeAttribute("style");
+      if (rig) { rig.removeAttribute("style"); parts.forEach(function (el) { el.removeAttribute("style"); }); }
       var box = stage.getBoundingClientRect();
       cam.w = box.width; cam.h = box.height;
       layers.forEach(function (l) {
@@ -718,52 +731,44 @@
       rest = { w: s.width, h: s.height, x: s.left - box.left + s.width / 2 - cam.w / 2, y: s.top - box.top + s.height / 2 - cam.h / 2 };
       cam.S = Math.max(cam.w / rest.w, cam.h / rest.h) * 1.012;
       var k = cam.S * quality;
-      screen.style.cssText = "left:0;top:0;bottom:auto;transform-origin:0 0;width:" + px(rest.w * k) + ";height:" + px(rest.h * k);
+      if (rig) {
+        var boxes = parts.map(function (el) { return el.getBoundingClientRect(); });
+        rig.style.cssText = "inset:auto;left:50%;top:50%;width:0;height:0";
+        parts.forEach(function (el, n) {
+          var r = boxes[n], x = (r.left - box.left - cam.w / 2) * k, y = (r.top - box.top - cam.h / 2) * k;
+          // La pantalla se maqueta grande para que llegue nítida; las fotos van a su tamaño, con una escala fija que no gasta memoria
+          el.style.cssText = "left:0;top:0;right:auto;bottom:auto;transform-origin:0 0;" + (el === screen
+            ? "left:" + px(x) + ";top:" + px(y) + ";width:" + px(r.width * k) + ";height:" + px(r.height * k)
+            : "width:" + px(r.width) + ";height:" + px(r.height) + ";transform:" + moveTo(x, y, k));
+        });
+      } else {
+        screen.style.cssText = "left:0;top:0;bottom:auto;transform-origin:0 0;width:" + px(rest.w * k) + ";height:" + px(rest.h * k);
+      }
       ints.forEach(function (i) {
         i.x = i.el.offsetLeft + i.el.offsetWidth / 2 - rest.w * k / 2;
         i.y = i.el.offsetTop + i.el.offsetHeight / 2 - rest.h * k / 2;
-        i.w = i.el.offsetWidth; i.h = i.el.offsetHeight;
-        i.to = null;
       });
-      if (ints.length === 4 && cam.h > cam.w * 1.1) stack();
+      // Punto al que mira la cámara. En vertical solo cabe una parte de la pantalla: se entra por la primera web
+      aim = { x: rest.x, y: rest.y, in: 0 };
+      if (ints.length && cam.h > cam.w * 1.1) {
+        var first = ints[2], wide = rest.w * k, half = cam.w * quality / 2;
+        var edge = first.x - first.el.offsetWidth / 2 - 0.022 * wide;
+        aim.in = Math.max(half - wide / 2, Math.min(first.x, edge + half));
+        aim.x = rest.x + aim.in / k;
+      }
       return cam;
     };
-
-    // En vertical, una pantalla apaisada se sale por los lados antes de llenar el móvil. La web de dentro
-    // se adapta por el camino: título y ventanas acaban en columna, enteros y del ancho del teléfono.
-    function stack() {
-      var bar = ints[0], title = ints[1], a = ints[2], b = ints[3];
-      var probe = doc.createElement("i");
-      probe.style.cssText = "position:absolute;visibility:hidden;height:100vh;height:100svh";
-      stage.appendChild(probe);
-      var seen = Math.min(cam.h, probe.offsetHeight || cam.h);
-      stage.removeChild(probe);
-      var header = $(".header-inner");
-      var top = (header ? header.offsetHeight : 64) + 6;
-      var room = seen - 14 - top;
-      var part = 0.84, ratio = part * title.h / title.w, gap = 0.055, one = a.h / a.w, two = b.h / b.w;
-      var total = ratio + one + two + gap * 2;
-      var W = Math.min(cam.w * 0.88, room / total);
-      var y = top + (room - W * total) / 2 + (cam.h - seen) * 0.4 - cam.h / 2;
-      function to(i, x, cy, w) { i.to = { x: x * quality, y: cy * quality, s: w * quality / i.w }; }
-      to(bar, 0, y, W);
-      to(title, -W * (1 - part) / 2, y + W * ratio / 2, W * part);
-      y += W * (ratio + gap);
-      to(a, 0, y + W * one / 2, W);
-      y += W * (one + gap);
-      to(b, 0, y + W * two / 2, W);
-    }
 
     // Dónde queda el centro de la pantalla y cuánto ha crecido con la cámara en e (0 reposo · 1 dentro)
     cam.screenAt = function (e) {
       var g = Math.pow(cam.S, e), free = 1 - e;
-      return { x: rest.x * free - cam.mx * free * g, y: rest.y * free - cam.my * free * g, g: g };
+      return { x: aim.x * free - (aim.x - rest.x) * g - cam.mx * free * g, y: rest.y * free - cam.my * free * g, g: g };
     };
 
     cam.frame = function (e, z, put) {
       var c = 1 - Math.pow(cam.S, -e);
       var a = 1 - (1 - e) * Math.pow(cam.S, -e);
-      var ox = a * rest.x + cam.mx * (1 - e), oy = a * rest.y + cam.my * (1 - e);
+      var ox = a * aim.x + cam.mx * (1 - e), oy = a * rest.y + cam.my * (1 - e);
       // Con la pantalla llena, lo que queda detrás no se pinta
       var full = e >= 1 && z > 0.04;
       layers.forEach(function (l) {
@@ -775,19 +780,14 @@
         put(l.el, moveTo(x - l.x, y - l.y, s), out ? 0 : l.d < 1 ? between(k, 0.09, 0.22) : 1);
       });
       var at = cam.screenAt(e);
-      put(screen, moveTo(at.x + (cam.w - rest.w * at.g) / 2, at.y + (cam.h - rest.h * at.g) / 2, at.g / (cam.S * quality)), 1);
-      // m avanza como se estrecha lo que se ve de la pantalla: las ventanas nunca tocan el borde.
-      // Primero se escalonan en vertical y después se centran, así no se pisan
-      var m = c / (1 - 1 / cam.S), m1 = smooth(between(m, 0, 0.44)), m2 = smooth(between(m, 0.26, 0.88));
-      ints.forEach(function (i, n) {
+      if (rig) put(rig, moveTo(-ox * at.g, -oy * at.g, at.g / (cam.S * quality)), 1);
+      else put(screen, moveTo(at.x + (cam.w - rest.w * at.g) / 2, at.y + (cam.h - rest.h * at.g) / 2, at.g / (cam.S * quality)), 1);
+      // Las ventanas solo se separan del cristal cuando z avanza, alrededor del punto al que se mira
+      ints.forEach(function (i) {
         var k = i.d - z;
         if (k < 0.2) { put(i.el, null, 0); return; }
-        var f = i.d / k, x = i.x, y = i.y, s = 1, o = between(k, 0.2, 0.42);
-        if (i.to) {
-          x += (i.to.x - x) * m2; y += (i.to.y - y) * m1; s += (i.to.s - 1) * (n ? m1 : m);
-          if (!n) o *= 1 - between(m, 0.08, 0.34);
-        }
-        put(i.el, moveTo(x * f - i.x, y * f - i.y, s * f), o);
+        var f = i.d / k;
+        put(i.el, moveTo((i.x - aim.in) * (f - 1), i.y * (f - 1), f), between(k, 0.2, 0.42));
       });
     };
     return cam;
@@ -804,7 +804,7 @@
   }
 
   // Motor táctil: recorre la escena una vez y la guarda como @keyframes ligados al scroll
-  function bake(wrap, name, frame) {
+  function bake(wrap, name, cam, frame) {
     var STEPS = 100;
     var tracks = [];
     function add(el, transform, opacity) {
@@ -829,7 +829,8 @@
       t.el.style.opacity = fades ? "" : t.keys[0].o;
       t.el.style.animation = id + " linear both";
       t.el.style.animationTimeline = "--" + name;
-      t.el.style.animationRange = "contain 0% contain 100%";
+      // Recorrido fijo en píxeles: así no cambia cuando Safari esconde o enseña su barra
+      t.el.style.animationRange = "contain 0px contain " + (wrap.offsetHeight - cam.h).toFixed(1) + "px";
     });
     var tag = $("#" + name + "-frames") || doc.createElement("style");
     tag.id = name + "-frames";
@@ -850,7 +851,7 @@
     far.observe(wrap);
 
     if (touch && window.CSS && CSS.supports("animation-timeline: view()")) {
-      bake(wrap, name, frame);
+      bake(wrap, name, cam, frame);
       window.addEventListener("resize", function () {
         // La barra de Safari cambia el alto al bajar: solo cuenta un giro de pantalla
         if (window.innerWidth === width) return;
@@ -858,7 +859,7 @@
         setTimeout(function () {
           $$("*", wrap).forEach(function (el) { if (el.style.animationTimeline) el.style.animation = el.style.animationTimeline = "none"; });
           cam.measure();
-          bake(wrap, name, frame);
+          bake(wrap, name, cam, frame);
         }, 250);
       }, { passive: true });
       return;
@@ -986,6 +987,11 @@
     if (!wrap || !stage || reduced) return;
     var cam = Camera($("[data-escena]", stage), touch ? 0.6 : 1);
     var title = $("[data-rotulo]", stage);
+    if (touch) {
+      // El rótulo vive dentro de la pantalla: se mueve con ella y su marco lo recorta
+      $("[data-pantalla]", stage).appendChild(title);
+      $("[data-escena]", stage).removeAttribute("aria-hidden");
+    }
     var scenes = $$("[data-cuadro]", stage);
     var light = {};
     $$("[data-luz]", stage).forEach(function (el) { light[el.getAttribute("data-luz")] = el; });
@@ -996,8 +1002,8 @@
       // Después de salir, la cámara respira un poco hacia delante
       var e = p < 0.34 ? 1 - approach(between(p, 0.02, 0.34)) : 0.07 * between(p, 0.34, 1);
       cam.frame(e, 0, put);
-      var at = cam.screenAt(e);
-      put(title, moveTo(at.x, at.y, at.g / cam.S * (1 + (1 - e) * (portrait ? (cam.w > 700 ? 0.95 : 1.35) : 0.12))), 1);
+      var at = cam.screenAt(e), grow = 1 + (1 - e) * (portrait ? (cam.w > 700 ? 0.95 : 1.35) : 0.12);
+      put(title, touch ? "scale(" + (0.6 * grow).toFixed(5) + ")" : moveTo(at.x, at.y, at.g / cam.S * grow), 1);
       scenes.forEach(function (s, n) {
         var a = slots[n][0], b = slots[n][1];
         var on = smooth(between(p, a, a + 0.045)), off = smooth(between(p, b - 0.03, b));

@@ -413,6 +413,8 @@ html.menu-open { overflow: hidden; }
 }
 .capa { position: absolute; display: block; max-width: none; transform-origin: 0 0; }
 .capa img { display: block; width: 100%; height: 100%; max-width: none; }
+.pieza { position: absolute; inset: 0; transform-origin: 0 0; }
+.is-vivo .pieza { will-change: transform; }
 .is-vivo .capa, .is-vivo .pantalla, .is-vivo .int, .is-vivo .vent, .is-vivo .pixeles, .is-vivo .escena-velo { will-change: transform, opacity; }
 .is-lejos .capa, .is-lejos .pantalla, .is-lejos .int, .is-lejos .vent, .is-lejos .pixeles, .is-lejos .escena-velo { will-change: auto; }
 
